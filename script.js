@@ -77,13 +77,13 @@ if (year) year.textContent = '2026';
 // =========================================
 
 const photos = [
-  { src: 'images/couple.png', type: 'maternity', title: 'Maternity Couple' },
+  { src: 'images/family2.jpg', type: 'family', title: 'Family' },
   { src: 'images/newborn.png', type: 'newborn', title: 'Newborn' },
   { src: 'images/maternity.png', type: 'maternity', title: 'Maternity Fine Art' },
   { src: 'images/family.png', type: 'family', title: 'Family Portrait' },
   { src: 'images/hero.png', type: 'maternity', title: 'Maternity Studio' },
   { src: 'images/newborn.png', type: 'newborn', title: 'newborn' },
-  { src: 'images/family2.jpg', type: 'family', title: 'Family' },
+  { src: 'images/couple.png', type: 'maternity', title: 'Maternity Couple' },
   { src: 'images/couple.png', type: 'maternity', title: 'Expecting Parents' }
 ];
 
