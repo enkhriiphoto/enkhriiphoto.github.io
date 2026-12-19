@@ -261,6 +261,23 @@ fetch('data/site.json', { cache: 'no-store' })
     // Файл олдохгүй бол CSS дэх анхны зураг хэвээр харагдана
   });
 
+// "Бидний үйлчилгээ" хэсгийн зургуудыг data/services.json файлаас ачаалах
+fetch('data/services.json', { cache: 'no-store' })
+  .then(r => (r.ok ? r.json() : Promise.reject()))
+  .then(data => {
+    document.querySelectorAll('.service-card').forEach(card => {
+      const key = card.querySelector('[data-filter-link]')?.dataset.filterLink;
+      const img = card.querySelector('img');
+
+      if (key && img && data && data[key]) {
+        img.src = encodeURI(data[key]);
+      }
+    });
+  })
+  .catch(() => {
+    // Файл олдохгүй бол HTML дэх анхны зургууд хэвээр харагдана
+  });
+
 // Зургуудыг data/photos.json (админ хуудаснаас засагддаг) файлаас ачаалах
 fetch('data/photos.json', { cache: 'no-store' })
   .then(r => (r.ok ? r.json() : Promise.reject()))
