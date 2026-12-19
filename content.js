@@ -136,12 +136,42 @@
     }
   }
 
+  // Сайтын лого (data/logo.json — админаас солигдоно)
+  async function loadLogo() {
+    try {
+      const response = await fetch('data/logo.json', { cache: 'no-store' });
+      if (!response.ok) return;
+
+      const data = await response.json();
+      const img = document.getElementById('siteLogo');
+      const value = data && typeof data.logo === 'string' ? data.logo.trim() : '';
+      const path = value.replace(/^\/+/, '');
+
+      if (!img || !path || path.includes('..') ||
+          !/^[^\\:?#]+\.(?:png|jpe?g|webp|gif)$/i.test(path)) return;
+
+      const src = encodeURI(path);
+
+      if (img.getAttribute('src') !== src) {
+        img.src = src;
+        // Зураг бэлэн болтол хүлээнэ (хуучин лого түр харагдахаас сэргийлнэ)
+        await Promise.race([
+          img.decode().catch(() => {}),
+          new Promise(resolve => setTimeout(resolve, 1500))
+        ]);
+      }
+    } catch (error) {
+      console.warn('Лого уншигдсангүй:', error);
+    }
+  }
+
   async function loadAllContent() {
     try {
       // Бүх хэсгийг зэрэг татаж, бүгд хариу өгсний дараа шинэчилнэ.
       const [parts] = await Promise.all([
         Promise.all(SECTIONS.map(loadSection)),
-        loadMedia()
+        loadMedia(),
+        loadLogo()
       ]);
       const merged = Object.assign({}, ...parts);
       const usedFonts = [];
