@@ -7,30 +7,30 @@
     "color": ""
   },
   "filter_all": {
-    "text": "Бүгд",
+    "text": "all",
     "font": "default",
-    "size": null,
+    "size": 16,
     "weight": "default",
     "color": ""
   },
   "filter_maternity": {
     "text": "Maternity",
     "font": "default",
-    "size": null,
+    "size": 16,
     "weight": "default",
     "color": ""
   },
   "filter_newborn": {
     "text": "Newborn",
     "font": "default",
-    "size": null,
+    "size": 16,
     "weight": "default",
     "color": ""
   },
   "filter_family": {
     "text": "Family",
     "font": "default",
-    "size": null,
+    "size": 16,
     "weight": "default",
     "color": ""
   }
