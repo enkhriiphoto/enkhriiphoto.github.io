@@ -2,26 +2,36 @@
   "portfolio_title": {
     "text": "Портфолио",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "filter_all": {
     "text": "Бүгд",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "filter_maternity": {
     "text": "Maternity",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "filter_newborn": {
     "text": "Newborn",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "filter_family": {
-    "text": "Гэр бүл",
+    "text": "Family",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   }
 }
