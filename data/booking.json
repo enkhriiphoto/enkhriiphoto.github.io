@@ -1,0 +1,14 @@
+{
+  "maternity": {
+    "name": "Maternity зураг авалт",
+    "description": "Жирэмсний фото сесс",
+    "price": "₮350,000-аас",
+    "image": "images/maternity.png"
+  },
+  "newborn": {
+    "name": "Newborn зураг авалт",
+    "description": "Нярайн фото сесс",
+    "price": "₮450,000-аас",
+    "image": "images/newborn.png"
+  }
+}
