@@ -9,35 +9,35 @@
   "logo_sub": {
     "text": "Photo",
     "font": "default",
-    "size": 12,
+    "size": 14,
     "weight": "default",
     "color": ""
   },
   "nav_home": {
     "text": "Нүүр",
     "font": "default",
-    "size": null,
+    "size": 14,
     "weight": "default",
     "color": ""
   },
   "nav_services": {
     "text": "Үйлчилгээнүүд",
     "font": "default",
-    "size": null,
+    "size": 14,
     "weight": "default",
     "color": ""
   },
   "nav_portfolio": {
     "text": "Портфолио",
     "font": "default",
-    "size": null,
+    "size": 14,
     "weight": "default",
     "color": ""
   },
   "nav_about": {
     "text": "Бидний тухай",
     "font": "default",
-    "size": null,
+    "size": 14,
     "weight": "default",
     "color": ""
   },
@@ -51,7 +51,7 @@
   "nav_book": {
     "text": "▦ Цаг захиалах",
     "font": "default",
-    "size": null,
+    "size": 14,
     "weight": "default",
     "color": ""
   }
