@@ -177,7 +177,7 @@ h2 {
 
 .logo img {
     display: block;
-    height: 54px;
+    height: var(--logo-height, 54px);
     width: auto;
     max-width: 100%;
 }
@@ -860,7 +860,7 @@ dialog::backdrop {
     }
 
     .logo img {
-        height: 44px;
+        height: calc(var(--logo-height, 54px) * .8);
     }
 
     .nav-links {
