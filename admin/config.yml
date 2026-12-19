@@ -2,7 +2,6 @@ backend:
   name: github
   repo: enkhriiphoto/enkhriiphoto.github.io   # GitHub-н repo нэрээ шалгана уу
   branch: main                                 # салбарын нэр (main эсвэл master)
-  base_url: https://ТАНЫ-OAUTH-PROXY.workers.dev   # OAuth proxy хаяг (заавар харна уу)
 
 media_folder: "images"
 public_folder: "/images"
