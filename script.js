@@ -76,7 +76,7 @@ if (year) year.textContent = '2026';
 // ГАЛЕРЕЙ
 // =========================================
 
-let photos = [
+const defaultPhotos = [
   { src: 'images/couple.png', type: 'maternity', title: 'Maternity Couple' },
   { src: 'images/newborn.png', type: 'newborn', title: 'Newborn Portrait' },
   { src: 'images/maternity.png', type: 'maternity', title: 'Maternity Fine Art' },
@@ -86,6 +86,9 @@ let photos = [
   { src: 'images/family.png', type: 'family', title: 'New Family' },
   { src: 'images/couple.png', type: 'maternity', title: 'Expecting Parents' }
 ];
+
+// Анхны байдлаар хоосон. data/photos.json ачаалагдсаны дараа зураг гарна
+let photos = [];
 
 let filter = 'all';
 let page = 0;
@@ -148,7 +151,7 @@ function renderGallery() {
   if (!gallery || !dots) return;
 
   const list = photos.filter(p => filter === 'all' || p.type === filter);
-  const perPage = window.innerWidth <= 760 ? 2 : 4;
+  const perPage = window.innerWidth <= 760 ? 4 : 8;
   const count = Math.max(1, Math.ceil(list.length / perPage));
 
   page = (page + count) % count;
@@ -247,7 +250,11 @@ if (gallery && dots) {
   renderGallery();
 }
 
+// Хуудас ачаалах төлөвийг хянах (зураг, текст бэлэн болтол түр нууна)
+const loadState = window.siteLoad || { add() {}, done() {} };
+
 // Нүүр хуудасны гол зургийг data/site.json файлаас ачаалах
+loadState.add();
 fetch('data/site.json', { cache: 'no-store' })
   .then(r => (r.ok ? r.json() : Promise.reject()))
   .then(data => {
@@ -259,9 +266,11 @@ fetch('data/site.json', { cache: 'no-store' })
   })
   .catch(() => {
     // Файл олдохгүй бол CSS дэх анхны зураг хэвээр харагдана
-  });
+  })
+  .then(() => loadState.done());
 
 // "Бидний тухай" хэсгийн зургийг data/about.json файлаас ачаалах
+loadState.add();
 fetch('data/about.json', { cache: 'no-store' })
   .then(r => (r.ok ? r.json() : Promise.reject()))
   .then(data => {
@@ -273,9 +282,11 @@ fetch('data/about.json', { cache: 'no-store' })
   })
   .catch(() => {
     // Файл олдохгүй бол HTML дэх анхны зураг хэвээр харагдана
-  });
+  })
+  .then(() => loadState.done());
 
 // "Бидний үйлчилгээ" хэсгийн зургуудыг data/services.json файлаас ачаалах
+loadState.add();
 fetch('data/services.json', { cache: 'no-store' })
   .then(r => (r.ok ? r.json() : Promise.reject()))
   .then(data => {
@@ -290,19 +301,25 @@ fetch('data/services.json', { cache: 'no-store' })
   })
   .catch(() => {
     // Файл олдохгүй бол HTML дэх анхны зургууд хэвээр харагдана
-  });
+  })
+  .then(() => loadState.done());
 
 // Зургуудыг data/photos.json (админ хуудаснаас засагддаг) файлаас ачаалах
+loadState.add();
 fetch('data/photos.json', { cache: 'no-store' })
   .then(r => (r.ok ? r.json() : Promise.reject()))
   .then(data => {
-    if (data && Array.isArray(data.photos) && data.photos.length) {
-      photos = data.photos;
-      renderGallery();
-    }
+    photos = data && Array.isArray(data.photos) && data.photos.length
+      ? data.photos
+      : defaultPhotos;
   })
   .catch(() => {
-    // Файл олдохгүй бол дээрх анхны жагсаалт хэвээр харагдана
+    // Файл олдохгүй бол анхны жагсаалтыг ашиглана
+    photos = defaultPhotos;
+  })
+  .then(() => {
+    renderGallery();
+    loadState.done();
   });
 
 let lastMobile = window.innerWidth <= 760;
@@ -645,3 +662,6 @@ if (contactForm) {
     }
   });
 }
+
+// Үндсэн скрипт ажиллаж дууссан
+loadState.done();

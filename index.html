@@ -6,6 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Enkhrii Photo - Жирэмсний болон нярайн мэргэжлийн гэрэл зургийн студи.">
     <title>Enkhrii Photo | Maternity & Newborn Studio</title>
+    <script>
+        /* Хуудас ачаалах үед анхны зураг, текст түр харагдахаас сэргийлнэ */
+        document.documentElement.classList.add('js-loading');
+        window.siteLoad = {
+            n: 1,
+            add: function () { this.n++; },
+            done: function () {
+                if (--this.n <= 0) document.documentElement.classList.remove('js-loading');
+            }
+        };
+        setTimeout(function () {
+            document.documentElement.classList.remove('js-loading');
+        }, 3000);
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -229,7 +243,7 @@
                     class="filter"
                     aria-pressed="true"
                     data-filter="all" data-edit="filter_all">
-                    All
+                    Бүгд
                 </button>
 
                 <button
@@ -250,7 +264,7 @@
                     class="filter"
                     aria-pressed="false"
                     data-filter="family" data-edit="filter_family">
-                    Family
+                    Гэр бүл
                 </button>
 
             </div>
@@ -301,11 +315,11 @@
             <div>
 
                 <div class="eyebrow" data-edit="about_eyebrow">
-                    
+                    Jargal Photographer
                 </div>
 
                 <h2 data-edit="about_title">
-                    
+                    Дурсамж бүр үнэ цэнтэй
                 </h2>
 
                 <p data-edit="about_text">
@@ -325,7 +339,7 @@
 
             <img
                 id="aboutImage"
-                src="images/.png"
+                src="images/family.png"
                 alt="Гэр бүлийн студийн зураг"
                 loading="lazy">
 
