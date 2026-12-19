@@ -39,6 +39,7 @@ collections:
         file: "data/logo.json"
         fields:
           - { label: "Лого (тунгалаг дэвсгэртэй PNG)", name: logo, widget: image }
+          - { label: "Логоны өндөр (px). Томруулах бол их, жижигрүүлэх бол бага тоо. Утсан дээр автоматаар 80% болно", name: height, widget: number, value_type: int, min: 20, max: 160, default: 54, required: false }
       - name: hero
         label: "Нүүр хуудасны зураг"
         file: "data/site.json"
