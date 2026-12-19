@@ -91,6 +91,8 @@
     document.head.appendChild(link);
   }
 
+  if (window.siteLoad) window.siteLoad.add();
+
   Promise.all(
     SECTIONS.map(name =>
       fetch('data/text/' + name + '.json', { cache: 'no-store' })
@@ -110,5 +112,7 @@
     });
 
     loadFonts(used);
+  }).catch(() => {}).then(() => {
+    if (window.siteLoad) window.siteLoad.done();
   });
 })();
