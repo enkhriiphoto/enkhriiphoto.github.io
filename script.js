@@ -256,7 +256,15 @@ fetch('data/site.json', { cache: 'no-store' })
     if (heroPhoto && data && data.hero_image) {
       heroPhoto.style.backgroundImage = 'url("' + encodeURI(data.hero_image) + '")';
     }
+  })
+  .catch(() => {
+    // Файл олдохгүй бол CSS дэх анхны зураг хэвээр харагдана
+  });
 
+// "Бидний тухай" хэсгийн зургийг data/about.json файлаас ачаалах
+fetch('data/about.json', { cache: 'no-store' })
+  .then(r => (r.ok ? r.json() : Promise.reject()))
+  .then(data => {
     const aboutImage = document.getElementById('aboutImage');
 
     if (aboutImage && data && data.about_image) {
@@ -264,7 +272,7 @@ fetch('data/site.json', { cache: 'no-store' })
     }
   })
   .catch(() => {
-    // Файл олдохгүй бол CSS дэх анхны зураг хэвээр харагдана
+    // Файл олдохгүй бол HTML дэх анхны зураг хэвээр харагдана
   });
 
 // "Бидний үйлчилгээ" хэсгийн зургуудыг data/services.json файлаас ачаалах
