@@ -364,7 +364,8 @@ const defaultBooking = {
       image: 'images/newborn.png'
     }
   ],
-  addons: []
+  addons: [],
+  times: ['10:00', '12:00', '14:00', '16:00']
 };
 
 let bookingData = defaultBooking;
@@ -380,7 +381,27 @@ function safeImagePath(value) {
   return encodeURI(path);
 }
 
+function renderTimeOptions() {
+  const select = document.getElementById('bookingTime');
+
+  if (!select) return;
+
+  // Эхний "Цаг сонгох" сонголтыг үлдээж, бусдыг дахин үүсгэнэ
+  while (select.options.length > 1) {
+    select.remove(1);
+  }
+
+  bookingData.times.forEach(time => {
+    const option = document.createElement('option');
+    option.value = time;
+    option.textContent = time;
+    select.append(option);
+  });
+}
+
 function renderBookingChoices() {
+  renderTimeOptions();
+
   const serviceBox = document.getElementById('serviceChoices');
   const addonBox = document.getElementById('addonBox');
   const addonList = document.getElementById('addonChoices');
@@ -486,7 +507,12 @@ fetch('data/booking.json', { cache: 'no-store' })
     if (data && Array.isArray(data.services) && data.services.length) {
       bookingData = {
         services: data.services,
-        addons: Array.isArray(data.addons) ? data.addons : []
+        addons: Array.isArray(data.addons) ? data.addons : [],
+        times: Array.isArray(data.times) && data.times.length
+          ? data.times
+              .map(t => String(t).trim())
+              .filter(t => t && t.length <= 20)
+          : defaultBooking.times
       };
     }
   })
