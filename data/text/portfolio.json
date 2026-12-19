@@ -1,10 +1,10 @@
 {
   "portfolio_title": {
     "text": "Портфолио",
-    "font": "default",
+    "font": "Lora",
     "size": 56,
     "weight": "default",
-    "color": ""
+    "color": "#502300"
   },
   "filter_all": {
     "text": "all",
