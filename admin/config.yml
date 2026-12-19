@@ -1995,3 +1995,8 @@ collections:
             fields:
               - { label: "Нэр", name: title, widget: string }
               - { label: "Үнэ (жишээ: +₮50,000)", name: price, widget: string, required: false }
+          - label: "Сонгох боломжтой цагууд (жишээ: 10:00)"
+            name: times
+            widget: list
+            required: false
+            field: { label: "Цаг", name: time, widget: string }
