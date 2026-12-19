@@ -1,54 +1,9 @@
 {
   "photos": [
     {
-      "src": "/images/newborn.png",
-      "type": "newborn",
-      "title": "Newborn Portrait"
-    },
-    {
-      "src": "/images/couple.png",
-      "type": "maternity",
-      "title": "Maternity Couple"
-    },
-    {
-      "src": "/images/maternity.png",
-      "type": "maternity",
-      "title": "Maternity Fine Art"
-    },
-    {
-      "src": "/images/family.png",
-      "type": "maternity",
-      "title": "Maternity"
-    },
-    {
-      "src": "/images/wallpaper lockscreen.jpg",
+      "src": "/images/img2-3504x2336.jpg",
       "type": "newborn",
       "title": "Newborn"
-    },
-    {
-      "src": "/images/hero.png",
-      "type": "maternity",
-      "title": "Maternity"
-    },
-    {
-      "src": "/images/img4.jpg",
-      "type": "newborn",
-      "title": "Newborn"
-    },
-    {
-      "src": "/images/wallpaper.jpg",
-      "type": "newborn",
-      "title": "Newborn"
-    },
-    {
-      "src": "/images/lockscreen2.jpg",
-      "type": "maternity",
-      "title": "Maternity"
-    },
-    {
-      "src": "/images/DSC09078.jpg",
-      "type": "maternity",
-      "title": "Maternity"
     }
   ]
 }
