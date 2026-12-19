@@ -1,22 +1,30 @@
 {
   "about_eyebrow": {
-    "text": "Jargal Photographer",
+    "text": "Enkhrii Photo Studio",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "about_title": {
     "text": "Дурсамж бүр үнэ цэнтэй",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "about_text": {
     "text": "Хайр, хүлээлт, шинэ амьдралын анхны мөч. Бид гэр бүлийн тань нандин дурсамжийг энгийн бөгөөд уран сайхны гэрэл зургаар хадгална.",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "about_btn": {
     "text": "Холбогдох →",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   }
 }
