@@ -1,10 +1,10 @@
 {
   "services_title": {
     "text": "Бидний үйлчилгээ",
-    "font": "default",
+    "font": "Lora",
     "size": 56,
     "weight": "default",
-    "color": ""
+    "color": "#502300"
   },
   "maternity_title": {
     "text": "Maternity",
