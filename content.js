@@ -143,6 +143,14 @@
       if (!response.ok) return;
 
       const data = await response.json();
+
+      // Логоны өндөр (px) — админаас тохируулна
+      const height = Number(data && data.height);
+
+      if (Number.isFinite(height) && height >= 20 && height <= 160) {
+        document.documentElement.style.setProperty('--logo-height', height + 'px');
+      }
+
       const img = document.getElementById('siteLogo');
       const value = data && typeof data.logo === 'string' ? data.logo.trim() : '';
       const path = value.replace(/^\/+/, '');
