@@ -2,7 +2,7 @@
   "portfolio_title": {
     "text": "Портфолио",
     "font": "default",
-    "size": null,
+    "size": 28,
     "weight": "default",
     "color": ""
   },
