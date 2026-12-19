@@ -9,23 +9,6 @@ public_folder: "/images"
 locale: "mn"
 
 collections:
-
-  - name: site
-    label: "Сайтын тохиргоо"
-    files:
-      - name: hero
-        label: "Нүүр хуудасны зураг"
-        file: "data/site.json"
-        fields:
-          - { label: "Нүүр хуудасны гол зураг", name: hero_image, widget: image }
-      - name: services
-        label: "Бидний үйлчилгээний зургууд"
-        file: "data/services.json"
-        fields:
-          - { label: "Maternity зураг", name: maternity, widget: image }
-          - { label: "Newborn зураг", name: newborn, widget: image }
-          - { label: "Family зураг", name: family, widget: image }
-
   - name: portfolio
     label: "Портфолио"
     files:
@@ -48,4 +31,19 @@ collections:
                   - { label: "Family", value: family }
               - { label: "Гарчиг", name: title, widget: string }
 
-
+  - name: site
+    label: "Сайтын тохиргоо"
+    files:
+      - name: hero
+        label: "Нүүр хуудасны зураг"
+        file: "data/site.json"
+        fields:
+          - { label: "Нүүр хуудасны гол зураг", name: hero_image, widget: image }
+          - { label: "Бидний тухай хэсгийн зураг", name: about_image, widget: image }
+      - name: services
+        label: "Бидний үйлчилгээний зургууд"
+        file: "data/services.json"
+        fields:
+          - { label: "Maternity зураг", name: maternity, widget: image }
+          - { label: "Newborn зураг", name: newborn, widget: image }
+          - { label: "Family зураг", name: family, widget: image }
