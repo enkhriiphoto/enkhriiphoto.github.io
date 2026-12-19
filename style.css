@@ -858,8 +858,10 @@ dialog::backdrop {
         gap: 18px;
         position: absolute;
         top: 70px;
-        left: 0;
+        left: auto;
         right: 0;
+        width: min(300px, 100vw);
+        justify-self: auto;
         background: var(--white);
         padding: 22px;
         box-shadow: 0 13px 25px #0002;
