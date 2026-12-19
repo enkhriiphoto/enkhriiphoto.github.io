@@ -34,6 +34,11 @@ collections:
   - name: site
     label: "Сайтын тохиргоо"
     files:
+      - name: logo
+        label: "Сайтын лого"
+        file: "data/logo.json"
+        fields:
+          - { label: "Лого (тунгалаг дэвсгэртэй PNG)", name: logo, widget: image }
       - name: hero
         label: "Нүүр хуудасны зураг"
         file: "data/site.json"
@@ -60,88 +65,6 @@ collections:
         label: "Толгой хэсэг (лого, цэс)"
         file: "data/text/header.json"
         fields:
-          - label: "Лого: Enkhrii"
-            name: logo_name
-            widget: object
-            collapsed: true
-            fields:
-              - { label: "Текст", name: text, widget: string, required: false }
-              - label: "Фонт"
-                name: font
-                widget: select
-                required: false
-                default: "default"
-                options:
-                  - { label: "Анхны фонт", value: "default" }
-                  - { label: "Playfair Display", value: "Playfair Display" }
-                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
-                  - { label: "Lora", value: "Lora" }
-                  - { label: "Noto Serif", value: "Noto Serif" }
-                  - { label: "PT Serif", value: "PT Serif" }
-                  - { label: "Montserrat", value: "Montserrat" }
-                  - { label: "Roboto", value: "Roboto" }
-                  - { label: "Open Sans", value: "Open Sans" }
-                  - { label: "Noto Sans", value: "Noto Sans" }
-                  - { label: "Raleway", value: "Raleway" }
-                  - { label: "Nunito", value: "Nunito" }
-                  - { label: "Comfortaa", value: "Comfortaa" }
-                  - { label: "Marck Script", value: "Marck Script" }
-                  - { label: "Caveat", value: "Caveat" }
-                  - { label: "Pacifico", value: "Pacifico" }
-              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
-              - label: "Зузаан"
-                name: weight
-                widget: select
-                required: false
-                default: "default"
-                options:
-                  - { label: "Анхных", value: "default" }
-                  - { label: "Энгийн", value: "400" }
-                  - { label: "Дунд", value: "500" }
-                  - { label: "Тод", value: "600" }
-                  - { label: "Маш тод", value: "700" }
-              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
-          - label: "Лого: Photo"
-            name: logo_sub
-            widget: object
-            collapsed: true
-            fields:
-              - { label: "Текст", name: text, widget: string, required: false }
-              - label: "Фонт"
-                name: font
-                widget: select
-                required: false
-                default: "default"
-                options:
-                  - { label: "Анхны фонт", value: "default" }
-                  - { label: "Playfair Display", value: "Playfair Display" }
-                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
-                  - { label: "Lora", value: "Lora" }
-                  - { label: "Noto Serif", value: "Noto Serif" }
-                  - { label: "PT Serif", value: "PT Serif" }
-                  - { label: "Montserrat", value: "Montserrat" }
-                  - { label: "Roboto", value: "Roboto" }
-                  - { label: "Open Sans", value: "Open Sans" }
-                  - { label: "Noto Sans", value: "Noto Sans" }
-                  - { label: "Raleway", value: "Raleway" }
-                  - { label: "Nunito", value: "Nunito" }
-                  - { label: "Comfortaa", value: "Comfortaa" }
-                  - { label: "Marck Script", value: "Marck Script" }
-                  - { label: "Caveat", value: "Caveat" }
-                  - { label: "Pacifico", value: "Pacifico" }
-              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
-              - label: "Зузаан"
-                name: weight
-                widget: select
-                required: false
-                default: "default"
-                options:
-                  - { label: "Анхных", value: "default" }
-                  - { label: "Энгийн", value: "400" }
-                  - { label: "Дунд", value: "500" }
-                  - { label: "Тод", value: "600" }
-                  - { label: "Маш тод", value: "700" }
-              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
           - label: "Цэс: Нүүр"
             name: nav_home
             widget: object
