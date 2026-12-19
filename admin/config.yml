@@ -9,6 +9,16 @@ public_folder: "/images"
 locale: "mn"
 
 collections:
+
+  - name: site
+    label: "Сайтын тохиргоо"
+    files:
+      - name: hero
+        label: "Нүүр хуудасны зураг"
+        file: "data/site.json"
+        fields:
+          - { label: "Нүүр хуудасны гол зураг", name: hero_image, widget: image }
+
   - name: portfolio
     label: "Портфолио"
     files:
@@ -31,11 +41,3 @@ collections:
                   - { label: "Family", value: family }
               - { label: "Гарчиг", name: title, widget: string }
 
-  - name: site
-    label: "Сайтын тохиргоо"
-    files:
-      - name: hero
-        label: "Нүүр хуудасны зураг"
-        file: "data/site.json"
-        fields:
-          - { label: "Нүүр хуудасны гол зураг", name: hero_image, widget: image }
