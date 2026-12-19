@@ -1009,3 +1009,50 @@ img[data-media]:not([src]) { visibility: hidden; }
   .about-grid > img {order:-1;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px 20px 0 0;mask-image:linear-gradient(to bottom,#000 0%,#000 76%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 76%,transparent 100%);}
   .about-grid > div {order:1;width:100%;}
 }
+
+/* =====================================================
+   ЦАГ ЗАХИАЛГА: НЭМЭЛТ ҮЙЛЧИЛГЭЭ
+   ===================================================== */
+
+.choice img[hidden] {
+    display: none;
+}
+
+.addon-box {
+    margin-top: 22px;
+}
+
+.addon-box h4 {
+    margin: 0 0 10px;
+    font-size: .95rem;
+}
+
+.addon-box h4 small {
+    font-weight: 400;
+    opacity: .65;
+}
+
+.addon-list {
+    display: grid;
+    gap: 8px;
+}
+
+.addon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    font-size: .88rem;
+    cursor: pointer;
+}
+
+.addon:has(input:checked) {
+    outline: 2px solid var(--brand);
+}
+
+.addon b {
+    margin-left: auto;
+    white-space: nowrap;
+}

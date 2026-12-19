@@ -345,6 +345,158 @@ const dateInput = document.getElementById('bookingDate');
 let step = 1;
 let sendingBooking = false;
 
+// =========================================
+// ЗАХИАЛГЫН ҮЙЛЧИЛГЭЭ, ҮНЭ, ЗУРАГ (data/booking.json)
+// =========================================
+
+const defaultBooking = {
+  services: [
+    {
+      title: 'Maternity зураг авалт',
+      description: 'Жирэмсний фото сесс',
+      price: '₮350,000-аас*',
+      image: 'images/maternity.png'
+    },
+    {
+      title: 'Newborn зураг авалт',
+      description: 'Нярайн фото сесс',
+      price: '₮450,000-аас*',
+      image: 'images/newborn.png'
+    }
+  ],
+  addons: []
+};
+
+let bookingData = defaultBooking;
+
+function safeImagePath(value) {
+  if (typeof value !== 'string') return '';
+
+  const path = value.trim().replace(/^\/+/, '');
+
+  if (!/^[^\\:?#]+\.(?:png|jpe?g|webp|gif)$/i.test(path)) return '';
+  if (path.includes('..')) return '';
+
+  return encodeURI(path);
+}
+
+function renderBookingChoices() {
+  const serviceBox = document.getElementById('serviceChoices');
+  const addonBox = document.getElementById('addonBox');
+  const addonList = document.getElementById('addonChoices');
+
+  if (!serviceBox) return;
+
+  serviceBox.replaceChildren();
+
+  bookingData.services.forEach((item, index) => {
+    if (!item || !item.title) return;
+
+    const label = document.createElement('label');
+    label.className = 'choice';
+
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'service';
+    input.value = item.title;
+    input.checked = index === 0;
+
+    const img = document.createElement('img');
+    const src = safeImagePath(item.image);
+    img.alt = '';
+
+    if (src) {
+      img.src = src;
+    } else {
+      img.hidden = true;
+    }
+
+    const text = document.createElement('span');
+    const strong = document.createElement('strong');
+    strong.textContent = item.title;
+    text.append(strong);
+
+    if (item.description) {
+      text.append(document.createTextNode(item.description));
+    }
+
+    if (item.price) {
+      text.append(document.createElement('br'));
+
+      const price = document.createElement('b');
+      price.textContent = item.price;
+      text.append(price);
+    }
+
+    label.append(input, img, text);
+    serviceBox.append(label);
+  });
+
+  // Нэмэлт үйлчилгээ
+  if (addonBox && addonList) {
+    addonList.replaceChildren();
+
+    const addons = bookingData.addons.filter(a => a && a.title);
+
+    addons.forEach(item => {
+      const label = document.createElement('label');
+      label.className = 'addon';
+
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.name = 'addons';
+      input.value = item.title;
+
+      const name = document.createElement('span');
+      name.textContent = item.title;
+
+      label.append(input, name);
+
+      if (item.price) {
+        const price = document.createElement('b');
+        price.textContent = item.price;
+        label.append(price);
+      }
+
+      addonList.append(label);
+    });
+
+    addonBox.classList.toggle('hidden', addons.length === 0);
+  }
+}
+
+function selectedBookingInfo(formData) {
+  const service = bookingData.services.find(s => s.title === formData.get('service'));
+  const chosenAddons = formData.getAll('addons');
+
+  const addonText = chosenAddons.map(title => {
+    const a = bookingData.addons.find(x => x.title === title);
+    return a && a.price ? title + ' (' + a.price + ')' : title;
+  });
+
+  return {
+    price: service && service.price ? service.price : '',
+    addons: addonText.join(', ')
+  };
+}
+
+fetch('data/booking.json', { cache: 'no-store' })
+  .then(r => (r.ok ? r.json() : Promise.reject()))
+  .then(data => {
+    if (data && Array.isArray(data.services) && data.services.length) {
+      bookingData = {
+        services: data.services,
+        addons: Array.isArray(data.addons) ? data.addons : []
+      };
+    }
+  })
+  .catch(() => {
+    // Файл олдохгүй бол анхны үйлчилгээнүүд харагдана
+  })
+  .then(() => {
+    if (!book || !book.open) renderBookingChoices();
+  });
+
 const today = () => {
   const n = new Date();
 
@@ -455,6 +607,7 @@ if (book && bookingForm) {
       if (sendingBooking) return;
 
       bookingForm.reset();
+      renderBookingChoices();
       resetBookingSuccess();
 
       if (dateInput) dateInput.min = today();
@@ -539,6 +692,7 @@ if (book && bookingForm) {
 
       if (step === 4) {
         const d = new FormData(bookingForm);
+        const picked = selectedBookingInfo(d);
 
         sendingBooking = true;
         nextButton.disabled = true;
@@ -550,6 +704,8 @@ if (book && bookingForm) {
             email: d.get('email') || d.get('clientEmail'),
 
             'Үйлчилгээ': d.get('service'),
+            'Үнэ': picked.price || '-',
+            'Нэмэлт үйлчилгээ': picked.addons || '-',
             'Огноо': d.get('date'),
             'Цаг': d.get('time'),
             'Нэр': d.get('clientName'),
@@ -585,6 +741,7 @@ if (book && bookingForm) {
 
       if (step === 3) {
         const d = new FormData(bookingForm);
+        const picked = selectedBookingInfo(d);
         const summary = document.getElementById('summary');
 
         if (summary) {
@@ -592,12 +749,16 @@ if (book && bookingForm) {
 
           [
             ['Үйлчилгээ', d.get('service')],
+            ['Үнэ', picked.price],
+            ['Нэмэлт үйлчилгээ', picked.addons],
             ['Огноо', d.get('date')],
             ['Цаг', d.get('time')],
             ['Нэр', d.get('clientName')],
             ['Утас', d.get('phone') || d.get('clientPhone')],
             ['Имэйл', d.get('email') || d.get('clientEmail')]
           ].forEach(([k, v]) => {
+            if (!v && (k === 'Үнэ' || k === 'Нэмэлт үйлчилгээ')) return;
+
             const p = document.createElement('p');
             const b = document.createElement('strong');
 
