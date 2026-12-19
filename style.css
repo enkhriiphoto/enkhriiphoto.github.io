@@ -1,3 +1,30 @@
+/* ============================================
+   ENKHRII PHOTO
+   CONTENT LOADING CONTROL
+============================================ */
+
+/* Контент шинэчлэгдэж дуустал нууна */
+html.js-loading main {
+    visibility: hidden;
+}
+
+/* Ачаалалт амжилттай дууссан үед */
+html.site-ready main {
+    visibility: visible;
+}
+
+/* Ачаалалтын үеийн дэвсгэр */
+html.js-loading body {
+    background: #f8f4f1;
+}
+
+/* Алдаа гарсан үед хуучин мэдээллийг
+   автоматаар харуулахгүй */
+html.content-error main {
+    visibility: hidden;
+}
+
+
 
 /* =====================================================
    JARGAL PHOTOGRAPHER
