@@ -30,3 +30,12 @@ collections:
                   - { label: "Newborn", value: newborn }
                   - { label: "Family", value: family }
               - { label: "Гарчиг", name: title, widget: string }
+
+  - name: site
+    label: "Сайтын тохиргоо"
+    files:
+      - name: hero
+        label: "Нүүр хуудасны зураг"
+        file: "data/site.json"
+        fields:
+          - { label: "Нүүр хуудасны гол зураг", name: hero_image, widget: image }
