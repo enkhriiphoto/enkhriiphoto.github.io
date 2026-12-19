@@ -1,15 +1,17 @@
 'use strict';
 
-/* =========================================
-   САЙТЫН ТЕКСТ, ФОНТ (админаас засагддаг)
-   data/text/*.json файлуудаас уншина.
-   Файл олдохгүй бол HTML дэх анхны текст хэвээр харагдана.
-   ========================================= */
+/* ============================================================
+   ENKHRII PHOTO - CONTENT LOADER
+   Админаас зассан текст, фонтыг data/text/*.json файлаас уншина.
+   Бүх JSON боловсруулж дууссаны дараа хуудсыг харуулна.
+   ============================================================ */
 
 (function () {
-  const SECTIONS = ['header', 'hero', 'services', 'portfolio', 'about', 'contact', 'footer'];
+  const SECTIONS = [
+    'header', 'hero', 'services', 'portfolio',
+    'about', 'contact', 'footer'
+  ];
 
-  // Google Fonts дээрх боломжит жин (weight)
   const FONTS = {
     'Playfair Display': { weights: '400;500;600;700', fallback: 'serif' },
     'Cormorant Garamond': { weights: '400;500;600;700', fallback: 'serif' },
@@ -28,91 +30,125 @@
     'Pacifico': { weights: '', fallback: 'cursive' }
   };
 
+  // Сайтын JS-ийн ачаалалтын төлөв: заавал нэг удаа л нээнэ.
+  let revealed = false;
+  function revealContent() {
+    if (revealed) return;
+    revealed = true;
+    if (typeof window.enkhriiReady === 'function') {
+      window.enkhriiReady();
+    } else {
+      // HEAD дэх функц байхгүй хувилбарт ч сайт нуугдаж үлдэхгүй.
+      document.documentElement.classList.remove('js-loading', 'content-error');
+      document.documentElement.classList.add('site-ready');
+    }
+  }
+
   function setText(el, text) {
     const lines = String(text).trim().split(/\r?\n/);
-
     el.replaceChildren();
-
-    lines.forEach((line, i) => {
-      if (i > 0) el.append(document.createElement('br'));
+    lines.forEach((line, index) => {
+      if (index > 0) el.append(document.createElement('br'));
       el.append(document.createTextNode(line));
     });
   }
 
   function fontSize(px) {
-    const x = Number(px);
-
-    if (!x || x < 8) return '';
-
-    // Жижиг текст тогтмол, том гарчиг жижиг дэлгэц дээр өөрөө багасна
-    if (x <= 20) return x + 'px';
-
-    const min = Math.max(20, Math.round(x * 0.55));
-    return 'clamp(' + min + 'px, ' + (x / 14.4).toFixed(3) + 'vw, ' + x + 'px)';
+    const n = Number(px);
+    if (!Number.isFinite(n) || n < 8 || n > 300) return '';
+    if (n <= 20) return n + 'px';
+    const min = Math.max(20, Math.round(n * 0.55));
+    return `clamp(${min}px, ${(n / 14.4).toFixed(3)}vw, ${n}px)`;
   }
 
   function applyOne(el, cfg) {
-    if (!el || !cfg) return;
+    if (!el || !cfg || typeof cfg !== 'object') return;
 
     if (typeof cfg.text === 'string' && cfg.text.trim() !== '') {
       setText(el, cfg.text);
     }
-
     if (cfg.font && cfg.font !== 'default' && FONTS[cfg.font]) {
-      el.style.fontFamily = '"' + cfg.font + '", ' + FONTS[cfg.font].fallback;
+      el.style.fontFamily = `"${cfg.font}", ${FONTS[cfg.font].fallback}`;
     }
-
-    if (cfg.weight && cfg.weight !== 'default') {
+    if (cfg.weight && cfg.weight !== 'default' &&
+        /^(400|500|600|700)$/.test(String(cfg.weight))) {
       el.style.fontWeight = String(cfg.weight);
     }
-
     const size = fontSize(cfg.size);
     if (size) el.style.fontSize = size;
-
-    if (cfg.color && /^#[0-9a-fA-F]{3,8}$/.test(cfg.color)) {
+    if (typeof cfg.color === 'string' &&
+        /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(cfg.color)) {
       el.style.color = cfg.color;
     }
   }
 
-  function loadFonts(names) {
-    const families = [...new Set(names)]
-      .filter(n => FONTS[n])
-      .map(n => {
-        const f = FONTS[n];
-        const name = n.replace(/ /g, '+');
-        return 'family=' + name + (f.weights ? ':wght@' + f.weights : '');
+  function loadFonts(fontNames) {
+    const families = [...new Set(fontNames)]
+      .filter(name => Object.prototype.hasOwnProperty.call(FONTS, name))
+      .map(name => {
+        const font = FONTS[name];
+        return 'family=' + name.replace(/ /g, '+') +
+          (font.weights ? ':wght@' + font.weights : '');
       });
 
     if (!families.length) return;
-
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?' + families.join('&') + '&display=swap';
+    // Зөв URL. HTML a таг энд оруулахгүй.
+    link.href = 'https://fonts.googleapis.com/css2?' +
+      families.join('&') + '&display=swap';
     document.head.appendChild(link);
   }
 
-  if (window.siteLoad) window.siteLoad.add();
+  async function loadSection(name) {
+    try {
+      const response = await fetch(`data/text/${name}.json`, {
+        cache: 'no-store'
+      });
+      if (!response.ok) {
+        console.warn(`Текстийн файл олдсонгүй: ${name}.json (${response.status})`);
+        return {};
+      }
+      const data = await response.json();
+      return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+    } catch (error) {
+      console.warn(`Текст уншихад алдаа: ${name}.json`, error);
+      return {};
+    }
+  }
 
-  Promise.all(
-    SECTIONS.map(name =>
-      fetch('data/text/' + name + '.json', { cache: 'no-store' })
-        .then(r => (r.ok ? r.json() : {}))
-        .catch(() => ({}))
-    )
-  ).then(parts => {
-    const all = Object.assign({}, ...parts);
-    const used = [];
+  async function loadAllContent() {
+    try {
+      // Бүх хэсгийг зэрэг татаж, бүгд хариу өгсний дараа шинэчилнэ.
+      const parts = await Promise.all(SECTIONS.map(loadSection));
+      const merged = Object.assign({}, ...parts);
+      const usedFonts = [];
 
-    document.querySelectorAll('[data-edit]').forEach(el => {
-      const cfg = all[el.dataset.edit];
+      document.querySelectorAll('[data-edit]').forEach(el => {
+        const key = el.dataset.edit;
+        const cfg = Object.prototype.hasOwnProperty.call(merged, key)
+          ? merged[key] : null;
+        if (cfg && cfg.font && cfg.font !== 'default') {
+          usedFonts.push(cfg.font);
+        }
+        applyOne(el, cfg);
+      });
 
-      if (cfg && cfg.font && cfg.font !== 'default') used.push(cfg.font);
+      loadFonts(usedFonts);
+    } catch (error) {
+      console.error('Enkhrii Photo: контент боловсруулахад алдаа гарлаа.', error);
+      // Алдаатай байсан ч бүх хуудсыг үүрд хоосон үлдээхгүй.
+      // Хуучин текст харагдахгүйн тулд HTML fallback-уудыг мөн шинэ байлгах ёстой.
+    } finally {
+      revealContent();
+    }
+  }
 
-      applyOne(el, cfg);
-    });
-
-    loadFonts(used);
-  }).catch(() => {}).then(() => {
-    if (window.siteLoad) window.siteLoad.done();
-  });
+  // defer-тэй холбогдсон үед DOM аль хэдийн бэлэн байдаг.
+  // async эсвэл head-т холбогдсон тоххиолдлыг ч дэмжинэ.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadAllContent, { once: true });
+  } else {
+    loadAllContent();
+  }
 })();
