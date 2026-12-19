@@ -1009,7 +1009,3 @@ img[data-media]:not([src]) { visibility: hidden; }
   .about-grid > img {order:-1;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px 20px 0 0;mask-image:linear-gradient(to bottom,#000 0%,#000 76%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 76%,transparent 100%);}
   .about-grid > div {order:1;width:100%;}
 }
-
-/* Захиалгын үйлчилгээний тайлбар */
-.choice small{display:block;font-size:.76rem;color:var(--muted);line-height:1.4;margin:3px 0;}
-.choice [data-booking-price]{display:block;color:var(--brand-dark);}
