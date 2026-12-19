@@ -16,8 +16,8 @@
     <div class="container nav">
 
         <a class="logo" href="#home" aria-label="Enkhrii Photo нүүр">
-            <strong>Enkhrii</strong>
-            <span>Photo</span>
+            <strong data-edit="logo_name">Enkhrii</strong>
+            <span data-edit="logo_sub">Photo</span>
         </a>
 
         <button
@@ -31,18 +31,18 @@
         </button>
 
         <nav class="nav-links" id="navLinks" aria-label="Үндсэн цэс">
-            <a href="#home">Нүүр</a>
-            <a href="#services">Үйлчилгээнүүд</a>
-            <a href="#portfolio">Портфолио</a>
-            <a href="#about">Бидний тухай</a>
-            <a href="#contact">Холбоо барих</a>
+            <a href="#home" data-edit="nav_home">Нүүр</a>
+            <a href="#services" data-edit="nav_services">Үйлчилгээнүүд</a>
+            <a href="#portfolio" data-edit="nav_portfolio">Портфолио</a>
+            <a href="#about" data-edit="nav_about">Бидний тухай</a>
+            <a href="#contact" data-edit="nav_contact">Холбоо барих</a>
 
             <button class="btn small mobile-book" type="button" data-book>
                 Цаг захиалах
             </button>
         </nav>
 
-        <button class="btn small nav-cta" type="button" data-book>
+        <button class="btn small nav-cta" type="button" data-book data-edit="nav_book">
             ▦ Цаг захиалах
         </button>
 
@@ -57,16 +57,16 @@
 
         <div class="hero-copy">
 
-            <div class="eyebrow">
+            <div class="eyebrow" data-edit="hero_eyebrow">
                 Maternity & Newborn Studio
             </div>
 
-            <h1 id="heroTitle">
+            <h1 id="heroTitle" data-edit="hero_title">
                 Хүлээлтээс эхлэх<br>
                 амьдралын түүх
             </h1>
 
-            <p>
+            <p data-edit="hero_text">
                 Жирэмсний онцгой мөчөөс эхлээд,
                 нярайн анхны өдрүүдийг мэргэжлийн
                 гэрэл зургийн урлагт мөнхөлнө.
@@ -74,11 +74,11 @@
 
             <div class="hero-actions">
 
-                <button class="btn" type="button" data-book>
+                <button class="btn" type="button" data-book data-edit="hero_btn_book">
                     Цаг захиалах →
                 </button>
 
-                <a class="btn outline" href="#portfolio">
+                <a class="btn outline" href="#portfolio" data-edit="hero_btn_portfolio">
                     ▧ Портфолио үзэх
                 </a>
 
@@ -88,17 +88,17 @@
 
                 <div class="feature">
                     <b>◎</b>
-                    Мэргэжлийн студи
+                    <span data-edit="feature_1">Мэргэжлийн студи</span>
                 </div>
 
                 <div class="feature">
                     <b>♡</b>
-                    Аюулгүй, тав тухтай орчин
+                    <span data-edit="feature_2">Аюулгүй, тав тухтай орчин</span>
                 </div>
 
                 <div class="feature">
                     <b>♧</b>
-                    Гэр бүлд ээлтэй үйлчилгээ
+                    <span data-edit="feature_3">Гэр бүлд ээлтэй үйлчилгээ</span>
                 </div>
 
             </div>
@@ -118,7 +118,7 @@
 
         <div class="container">
 
-            <h2 class="section-title">
+            <h2 class="section-title" data-edit="services_title">
                 Бидний үйлчилгээ
             </h2>
 
@@ -133,9 +133,9 @@
 
                     <div class="service-text">
 
-                        <h3>Maternity</h3>
+                        <h3 data-edit="maternity_title">Maternity</h3>
 
-                        <p>
+                        <p data-edit="maternity_text">
                             Жирэмсний гоо үзэсгэлэн,
                             хүлээлтийн баяр хөөрийг
                             урлагийн мэдрэмжээр.
@@ -144,7 +144,7 @@
                         <a
                             class="text-link"
                             href="#portfolio"
-                            data-filter-link="maternity">
+                            data-filter-link="maternity" data-edit="maternity_link">
                             Зураг үзэх →
                         </a>
 
@@ -161,9 +161,9 @@
 
                     <div class="service-text">
 
-                        <h3>Newborn</h3>
+                        <h3 data-edit="newborn_title">Newborn</h3>
 
-                        <p>
+                        <p data-edit="newborn_text">
                             Хүүхдийн амьдралын анхны
                             үнэт мөчийг зөөлөн,
                             анхааралтай зураглана.
@@ -172,7 +172,7 @@
                         <a
                             class="text-link"
                             href="#portfolio"
-                            data-filter-link="newborn">
+                            data-filter-link="newborn" data-edit="newborn_link">
                             Зураг үзэх →
                         </a>
 
@@ -189,9 +189,9 @@
 
                     <div class="service-text">
 
-                        <h3>Family</h3>
+                        <h3 data-edit="family_title">Family</h3>
 
-                        <p>
+                        <p data-edit="family_text">
                             Гэр бүлийн дулаан дотно
                             мөчүүдийг үүрд мөнхжүүлнэ.
                         </p>
@@ -199,7 +199,7 @@
                         <a
                             class="text-link"
                             href="#portfolio"
-                            data-filter-link="family">
+                            data-filter-link="family" data-edit="family_link">
                             Зураг үзэх →
                         </a>
 
@@ -216,7 +216,7 @@
 
         <div class="container">
 
-            <h2 class="section-title">
+            <h2 class="section-title" data-edit="portfolio_title">
                 Портфолио
             </h2>
 
@@ -228,28 +228,28 @@
                 <button
                     class="filter"
                     aria-pressed="true"
-                    data-filter="all">
+                    data-filter="all" data-edit="filter_all">
                     Бүгд
                 </button>
 
                 <button
                     class="filter"
                     aria-pressed="false"
-                    data-filter="maternity">
+                    data-filter="maternity" data-edit="filter_maternity">
                     Maternity
                 </button>
 
                 <button
                     class="filter"
                     aria-pressed="false"
-                    data-filter="newborn">
+                    data-filter="newborn" data-edit="filter_newborn">
                     Newborn
                 </button>
 
                 <button
                     class="filter"
                     aria-pressed="false"
-                    data-filter="family">
+                    data-filter="family" data-edit="filter_family">
                     Гэр бүл
                 </button>
 
@@ -300,15 +300,15 @@
 
             <div>
 
-                <div class="eyebrow">
+                <div class="eyebrow" data-edit="about_eyebrow">
                     Jargal Photographer
                 </div>
 
-                <h2>
+                <h2 data-edit="about_title">
                     Дурсамж бүр үнэ цэнтэй
                 </h2>
 
-                <p>
+                <p data-edit="about_text">
                     Хайр, хүлээлт, шинэ амьдралын
                     анхны мөч.
 
@@ -317,7 +317,7 @@
                     сайхны гэрэл зургаар хадгална.
                 </p>
 
-                <a href="#contact" class="btn outline">
+                <a href="#contact" class="btn outline" data-edit="about_btn">
                     Холбогдох →
                 </a>
 
@@ -339,15 +339,15 @@
 
             <div>
 
-                <div class="eyebrow">
+                <div class="eyebrow" data-edit="contact_eyebrow">
                     Contact
                 </div>
 
-                <h2>
+                <h2 data-edit="contact_title">
                     Холбоо барих
                 </h2>
 
-                <p>
+                <p data-edit="contact_text">
                     Танд тохирох зураг авалтын
                     талаар ярилцъя.
                 </p>
@@ -355,17 +355,17 @@
                 <ul class="info-list">
 
                     <li>
-                        📍 Улаанбаатар, Монгол
+                        📍 <span data-edit="contact_address">Улаанбаатар, Монгол</span>
                     </li>
 
                     <li>
                         ✉️
-                        <span>enkhriiphoto@gmail.com</span>
+                        <span data-edit="contact_email">enkhriiphoto@gmail.com</span>
                     </li>
 
                     <li>
                         ☎️
-                        <span>86685004</span>
+                        <span data-edit="contact_phone">86685004</span>
                     </li>
 
                 </ul>
@@ -375,7 +375,7 @@
             <form id="contactForm">
 
                 <label class="form-field">
-                    Нэр
+                    <span data-edit="form_name">Нэр</span>
 
                     <input
                         name="name"
@@ -384,7 +384,7 @@
                 </label>
 
                 <label class="form-field">
-                    Имэйл
+                    <span data-edit="form_email">Имэйл</span>
 
                     <input
                         type="email"
@@ -394,14 +394,14 @@
                 </label>
 
                 <label class="form-field">
-                    Таны зурвас
+                    <span data-edit="form_message">Таны зурвас</span>
 
                     <textarea
                         name="message"
                         required></textarea>
                 </label>
 
-                <button class="btn" type="submit">
+                <button class="btn" type="submit" data-edit="form_submit">
                     Имэйлээр илгээх →
                 </button>
 
@@ -422,7 +422,7 @@
 
     © <span id="year"></span>
 
-    Enkhrii Photo · Maternity & Newborn Photography
+    <span data-edit="footer_text">Enkhrii Photo · Maternity & Newborn Photography</span>
 
     <br>
 
@@ -753,6 +753,7 @@
 </dialog>
 
 <!-- JAVASCRIPT -->
+<script src="content.js" defer></script>
 <script src="script.js" defer></script>
 
 </body>
