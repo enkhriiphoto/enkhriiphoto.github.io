@@ -1,0 +1,52 @@
+{
+  "contact_eyebrow": {
+    "text": "Contact",
+    "font": "default",
+    "weight": "default"
+  },
+  "contact_title": {
+    "text": "Холбоо барих",
+    "font": "default",
+    "weight": "default"
+  },
+  "contact_text": {
+    "text": "Танд тохирох зураг авалтын талаар ярилцъя.",
+    "font": "default",
+    "weight": "default"
+  },
+  "contact_address": {
+    "text": "Улаанбаатар, Монгол",
+    "font": "default",
+    "weight": "default"
+  },
+  "contact_email": {
+    "text": "enkhriiphoto@gmail.com",
+    "font": "default",
+    "weight": "default"
+  },
+  "contact_phone": {
+    "text": "86685004",
+    "font": "default",
+    "weight": "default"
+  },
+  "form_name": {
+    "text": "Нэр",
+    "font": "default",
+    "weight": "default"
+  },
+  "form_email": {
+    "text": "Имэйл",
+    "font": "default",
+    "weight": "default"
+  },
+  "form_message": {
+    "text": "Таны зурвас",
+    "font": "default",
+    "weight": "default"
+  },
+  "form_submit": {
+    "text": "Имэйлээр илгээх →",
+    "font": "default",
+    "weight": "default"
+  }
+}

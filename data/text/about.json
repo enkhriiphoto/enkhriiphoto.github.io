@@ -1,0 +1,22 @@
+{
+  "about_eyebrow": {
+    "text": "Jargal Photographer",
+    "font": "default",
+    "weight": "default"
+  },
+  "about_title": {
+    "text": "Дурсамж бүр үнэ цэнтэй",
+    "font": "default",
+    "weight": "default"
+  },
+  "about_text": {
+    "text": "Хайр, хүлээлт, шинэ амьдралын анхны мөч. Бид гэр бүлийн тань нандин дурсамжийг энгийн бөгөөд уран сайхны гэрэл зургаар хадгална.",
+    "font": "default",
+    "weight": "default"
+  },
+  "about_btn": {
+    "text": "Холбогдох →",
+    "font": "default",
+    "weight": "default"
+  }
+}
