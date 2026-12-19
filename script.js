@@ -247,6 +247,20 @@ if (gallery && dots) {
   renderGallery();
 }
 
+// Нүүр хуудасны гол зургийг data/site.json файлаас ачаалах
+fetch('data/site.json', { cache: 'no-store' })
+  .then(r => (r.ok ? r.json() : Promise.reject()))
+  .then(data => {
+    const heroPhoto = document.querySelector('.hero-photo');
+
+    if (heroPhoto && data && data.hero_image) {
+      heroPhoto.style.backgroundImage = 'url("' + encodeURI(data.hero_image) + '")';
+    }
+  })
+  .catch(() => {
+    // Файл олдохгүй бол CSS дэх анхны зураг хэвээр харагдана
+  });
+
 // Зургуудыг data/photos.json (админ хуудаснаас засагддаг) файлаас ачаалах
 fetch('data/photos.json', { cache: 'no-store' })
   .then(r => (r.ok ? r.json() : Promise.reject()))
