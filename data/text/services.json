@@ -2,51 +2,71 @@
   "services_title": {
     "text": "Бидний үйлчилгээ",
     "font": "default",
-    "weight": "default"
+    "size": 16,
+    "weight": "default",
+    "color": ""
   },
   "maternity_title": {
     "text": "Maternity",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "maternity_text": {
     "text": "Жирэмсний гоо үзэсгэлэн, хүлээлтийн баяр хөөрийг урлагийн мэдрэмжээр.",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "maternity_link": {
     "text": "Зураг үзэх →",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "newborn_title": {
     "text": "Newborn",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "newborn_text": {
     "text": "Хүүхдийн амьдралын анхны үнэт мөчийг зөөлөн, анхааралтай зураглана.",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "newborn_link": {
     "text": "Зураг үзэх →",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "family_title": {
     "text": "Family",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "family_text": {
     "text": "Гэр бүлийн дулаан дотно мөчүүдийг үүрд мөнхжүүлнэ.",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "family_link": {
     "text": "Зураг үзэх →",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   }
 }
