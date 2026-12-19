@@ -5,7 +5,7 @@
    ENKHRII PHOTO - WEB3FORMS
    ========================================= */
 
-const WEB3FORMS_ACCESS_KEY = '357d7113-b8f9-4006-bfd2-6015110707ff';
+const WEB3FORMS_ACCESS_KEY = 'cb67a71c-35db-4f8c-bbd8-6db3b35b06bf';
 const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
 const WEBSITE_URL = 'https://enkhriiphoto.github.io/';
 
