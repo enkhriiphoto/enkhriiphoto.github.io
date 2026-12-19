@@ -2,41 +2,57 @@
   "hero_eyebrow": {
     "text": "Maternity & Newborn Studio",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "hero_title": {
-    "text": "Хүлээлтээс эхлэх\nамьдралын түүх",
+    "text": "Хүлээлтээс эхлэх түүх",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "hero_text": {
     "text": "Жирэмсний онцгой мөчөөс эхлээд, нярайн анхны өдрүүдийг мэргэжлийн гэрэл зургийн урлагт мөнхөлнө.",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "hero_btn_book": {
     "text": "Цаг захиалах →",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "hero_btn_portfolio": {
     "text": "▧ Портфолио үзэх",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "feature_1": {
     "text": "Мэргэжлийн студи",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "feature_2": {
     "text": "Аюулгүй, тав тухтай орчин",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   },
   "feature_3": {
     "text": "Гэр бүлд ээлтэй үйлчилгээ",
     "font": "default",
-    "weight": "default"
+    "size": null,
+    "weight": "default",
+    "color": ""
   }
 }
