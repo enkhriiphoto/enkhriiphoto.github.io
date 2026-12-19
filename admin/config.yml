@@ -39,15 +39,1933 @@ collections:
         file: "data/site.json"
         fields:
           - { label: "Нүүр хуудасны гол зураг", name: hero_image, widget: image }
+      - name: about
+        label: "Бидний тухай хэсгийн зураг"
+        file: "data/about.json"
+        fields:
+          - { label: "Бидний тухай хэсгийн зураг", name: about_image, widget: image }
       - name: services
         label: "Бидний үйлчилгээний зургууд"
         file: "data/services.json"
         fields:
           - { label: "Maternity зураг", name: maternity, widget: image }
           - { label: "Newborn зураг", name: newborn, widget: image }
-          - { label: "Family зураг", name: family, widget: image }    
-      - name: about
-        label: "Бидний тухай хэсгийн зураг"
-        file: "data/about.json"
+          - { label: "Family зураг", name: family, widget: image }
+
+  - name: texts
+    label: "Текст ба фонт"
+    files:
+      - name: header
+        label: "Толгой хэсэг (лого, цэс)"
+        file: "data/text/header.json"
         fields:
-          - { label: "Бидний тухай хэсгийн зураг", name: about_image, widget: image }
+          - label: "Лого: Enkhrii"
+            name: logo_name
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Лого: Photo"
+            name: logo_sub
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Цэс: Нүүр"
+            name: nav_home
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Цэс: Үйлчилгээнүүд"
+            name: nav_services
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Цэс: Портфолио"
+            name: nav_portfolio
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Цэс: Бидний тухай"
+            name: nav_about
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Цэс: Холбоо барих"
+            name: nav_contact
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Цэс: Цаг захиалах товч (утасны цэсэнд мөн адил)"
+            name: nav_book
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+      - name: hero
+        label: "Нүүр хуудас (гол хэсэг)"
+        file: "data/text/hero.json"
+        fields:
+          - label: "Дээд жижиг бичиг"
+            name: hero_eyebrow
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Гол гарчиг (мөр таслах бол Enter дарна)"
+            name: hero_title
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: text, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Тайлбар текст"
+            name: hero_text
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: text, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Товч: Цаг захиалах"
+            name: hero_btn_book
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Товч: Портфолио үзэх"
+            name: hero_btn_portfolio
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Давуу тал 1"
+            name: feature_1
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Давуу тал 2"
+            name: feature_2
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Давуу тал 3"
+            name: feature_3
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+      - name: services
+        label: "Бидний үйлчилгээ"
+        file: "data/text/services.json"
+        fields:
+          - label: "Хэсгийн гарчиг"
+            name: services_title
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Maternity: гарчиг"
+            name: maternity_title
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Maternity: тайлбар"
+            name: maternity_text
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: text, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Maternity: холбоос"
+            name: maternity_link
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Newborn: гарчиг"
+            name: newborn_title
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Newborn: тайлбар"
+            name: newborn_text
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: text, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Newborn: холбоос"
+            name: newborn_link
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Family: гарчиг"
+            name: family_title
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Family: тайлбар"
+            name: family_text
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: text, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Family: холбоос"
+            name: family_link
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+      - name: portfolio
+        label: "Портфолио"
+        file: "data/text/portfolio.json"
+        fields:
+          - label: "Хэсгийн гарчиг"
+            name: portfolio_title
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Шүүлтүүр: Бүгд"
+            name: filter_all
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Шүүлтүүр: Maternity"
+            name: filter_maternity
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Шүүлтүүр: Newborn"
+            name: filter_newborn
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Шүүлтүүр: Гэр бүл"
+            name: filter_family
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+      - name: about
+        label: "Бидний тухай"
+        file: "data/text/about.json"
+        fields:
+          - label: "Дээд жижиг бичиг"
+            name: about_eyebrow
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Гарчиг"
+            name: about_title
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Тайлбар текст"
+            name: about_text
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: text, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Товч: Холбогдох"
+            name: about_btn
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+      - name: contact
+        label: "Холбоо барих"
+        file: "data/text/contact.json"
+        fields:
+          - label: "Дээд жижиг бичиг"
+            name: contact_eyebrow
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Гарчиг"
+            name: contact_title
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Тайлбар текст"
+            name: contact_text
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: text, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Хаяг"
+            name: contact_address
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Имэйл хаяг"
+            name: contact_email
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Утасны дугаар"
+            name: contact_phone
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Форм: Нэр"
+            name: form_name
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Форм: Имэйл"
+            name: form_email
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Форм: Таны зурвас"
+            name: form_message
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+          - label: "Форм: илгээх товч"
+            name: form_submit
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+      - name: footer
+        label: "Хөл (хамгийн доод хэсэг)"
+        file: "data/text/footer.json"
+        fields:
+          - label: "Хөлний текст"
+            name: footer_text
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Текст", name: text, widget: string, required: false }
+              - label: "Фонт"
+                name: font
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхны фонт", value: "default" }
+                  - { label: "Playfair Display", value: "Playfair Display" }
+                  - { label: "Cormorant Garamond", value: "Cormorant Garamond" }
+                  - { label: "Lora", value: "Lora" }
+                  - { label: "Noto Serif", value: "Noto Serif" }
+                  - { label: "PT Serif", value: "PT Serif" }
+                  - { label: "Montserrat", value: "Montserrat" }
+                  - { label: "Roboto", value: "Roboto" }
+                  - { label: "Open Sans", value: "Open Sans" }
+                  - { label: "Noto Sans", value: "Noto Sans" }
+                  - { label: "Raleway", value: "Raleway" }
+                  - { label: "Nunito", value: "Nunito" }
+                  - { label: "Comfortaa", value: "Comfortaa" }
+                  - { label: "Marck Script", value: "Marck Script" }
+                  - { label: "Caveat", value: "Caveat" }
+                  - { label: "Pacifico", value: "Pacifico" }
+              - { label: "Хэмжээ (px) — хоосон бол анхных", name: size, widget: number, value_type: int, min: 8, max: 160, required: false }
+              - label: "Зузаан"
+                name: weight
+                widget: select
+                required: false
+                default: "default"
+                options:
+                  - { label: "Анхных", value: "default" }
+                  - { label: "Энгийн", value: "400" }
+                  - { label: "Дунд", value: "500" }
+                  - { label: "Тод", value: "600" }
+                  - { label: "Маш тод", value: "700" }
+              - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
