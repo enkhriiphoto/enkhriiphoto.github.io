@@ -1,20 +1,20 @@
 {
   "about_eyebrow": {
     "text": "Enkhrii Photo Studio",
-    "font": "default",
-    "size": null,
+    "font": "Roboto",
+    "size": 12,
     "weight": "default",
     "color": ""
   },
   "about_title": {
     "text": "Дурсамж бүр үнэ цэнтэй",
     "font": "default",
-    "size": null,
+    "size": 28,
     "weight": "default",
     "color": ""
   },
   "about_text": {
-    "text": "Хайр, хүлээлт, шинэ амьдралын анхны мөч. Бид гэр бүлийн тань нандин дурсамжийг энгийн бөгөөд уран сайхны гэрэл зургаар хадгална.",
+    "text": "Бид гэр бүлийн тань нандин дурсамжийг энгийн бөгөөд уран сайхны гэрэл зургаар хадгална.",
     "font": "default",
     "size": null,
     "weight": "default",
