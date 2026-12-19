@@ -1,58 +1,32 @@
 {
-  "logo_name": {
-    "text": "Enkhrii",
-    "font": "default",
-    "size": null,
-    "weight": "default",
-    "color": ""
-  },
-  "logo_sub": {
-    "text": "Photo Studio",
-    "font": "default",
-    "size": 11,
-    "weight": "default",
-    "color": ""
-  },
   "nav_home": {
     "text": "Нүүр",
     "font": "default",
-    "size": 14,
-    "weight": "default",
-    "color": ""
+    "weight": "default"
   },
   "nav_services": {
     "text": "Үйлчилгээнүүд",
     "font": "default",
-    "size": 14,
-    "weight": "default",
-    "color": ""
+    "weight": "default"
   },
   "nav_portfolio": {
     "text": "Портфолио",
     "font": "default",
-    "size": 14,
-    "weight": "default",
-    "color": ""
+    "weight": "default"
   },
   "nav_about": {
     "text": "Бидний тухай",
     "font": "default",
-    "size": 14,
-    "weight": "default",
-    "color": ""
+    "weight": "default"
   },
   "nav_contact": {
     "text": "Холбоо барих",
     "font": "default",
-    "size": null,
-    "weight": "default",
-    "color": ""
+    "weight": "default"
   },
   "nav_book": {
     "text": "▦ Цаг захиалах",
     "font": "default",
-    "size": 14,
-    "weight": "default",
-    "color": ""
+    "weight": "default"
   }
 }
