@@ -1,30 +1,3 @@
-/* ============================================
-   ENKHRII PHOTO
-   CONTENT LOADING CONTROL
-============================================ */
-
-/* Контент шинэчлэгдэж дуустал нууна */
-html.js-loading main {
-    visibility: hidden;
-}
-
-/* Ачаалалт амжилттай дууссан үед */
-html.site-ready main {
-    visibility: visible;
-}
-
-/* Ачаалалтын үеийн дэвсгэр */
-html.js-loading body {
-    background: #f8f4f1;
-}
-
-/* Алдаа гарсан үед хуучин мэдээллийг
-   автоматаар харуулахгүй */
-html.content-error main {
-    visibility: hidden;
-}
-
-
 
 /* =====================================================
    JARGAL PHOTOGRAPHER
@@ -286,7 +259,10 @@ h2 {
 .hero-photo {
     position: relative;
     min-height: 600px;
-    background: url("images/hero.png") center center / cover no-repeat;
+    background-image: none;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
 .hero-photo::before {
@@ -504,273 +480,26 @@ h2 {
     background: var(--brand);
 }
 
-/* ============================================
-   1. ABOUT ҮНДСЭН ХЭСЭГ
-============================================ */
+/* =====================================================
+   9. ABOUT
+   ===================================================== */
 
 .about {
-    background: #f8f4f1;
-    overflow: hidden;
+    background: var(--cream);
 }
-
-
-/* ============================================
-   2. DESKTOP LAYOUT
-   ЗУРАГ ЗҮҮН - ТЕКСТ БАРУУН
-============================================ */
 
 .about-grid {
-
     display: grid;
-
-    grid-template-columns: 1.15fr 1fr;
-
-    gap: 45px;
-
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
     align-items: center;
 }
 
-
-/* ============================================
-   3. ABOUT IMAGE
-============================================ */
-
-.about-grid > img {
-
-    /* Зүүн талын баганад байрлуулах */
-    grid-column: 1;
-    grid-row: 1;
-
-    order: 0;
-
-    display: block;
-
-    width: 100%;
-
-    height: auto;
-
-    /* Landscape хэмжээ */
-    aspect-ratio: 16 / 9;
-
+.about-grid img {
+    border-radius: var(--radius);
+    aspect-ratio: 5 / 4;
     object-fit: cover;
-
-    object-position: center;
-
-    /* Зүүн хоёр буланг дугуй болгох */
-    border-top-left-radius: 10px;
-    border-bottom-left-radius: 10px;
-
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-
-
-    /* ========================================
-       БАРУУН ТАЛЫН ЗӨӨЛӨН УУСАЛТ
-
-       0–75%  зураг тод
-       75–100% аажмаар уусна
-    ======================================== */
-
-    -webkit-mask-image: linear-gradient(
-        to right,
-
-        black 0%,
-
-        black 50%,
-
-        rgba(0,0,0,0.90) 60%,
-
-        rgba(0,0,0,0.65) 70%,
-
-        transparent 100%
-    );
-
-    mask-image: linear-gradient(
-        to right,
-
-        black 0%,
-
-        black 50%,
-
-        rgba(0,0,0,0.90) 60%,
-
-        rgba(0,0,0,0.65) 70%,
-
-        transparent 100%
-    );
-
 }
-
-
-/* ============================================
-   4. ABOUT TEXT
-============================================ */
-
-.about-grid > div {
-
-    /* Баруун талын баганад байрлуулах */
-    grid-column: 2;
-    grid-row: 1;
-
-    order: 0;
-
-    position: relative;
-
-    z-index: 2;
-
-    width: 100%;
-}
-
-
-/* ============================================
-   5. ХОЛБОГДОХ ТОВЧ
-   БАРУУН ТАЛД
-============================================ */
-
-.about-grid > div > .btn {
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    width: fit-content;
-
-    /* Баруун захад байрлуулах */
-    margin-left: auto;
-
-    margin-right: 0;
-
-    margin-top: 25px;
-
-}
-
-
-/* ============================================
-   6. MOBILE RESPONSIVE
-============================================ */
-
-@media (max-width: 760px) {
-
-    /* ABOUT SECTION */
-
-    .about-grid {
-
-        display: flex;
-
-        flex-direction: column;
-
-        gap: 0;
-
-        align-items: stretch;
-    }
-
-
-    /* ========================================
-       MOBILE IMAGE
-       ЗУРАГ ДЭЭР БАЙРЛАНА
-    ======================================== */
-
-    .about-grid > img {
-
-        order: -1;
-
-        display: block;
-
-        width: 100%;
-
-        height: auto;
-
-        aspect-ratio: 16 / 9;
-
-        object-fit: cover;
-
-        object-position: center;
-
-
-        /* Дээд хоёр булан дугуй */
-        border-top-left-radius: 20px;
-        border-top-right-radius: 20px;
-
-        border-bottom-left-radius: 0;
-        border-bottom-right-radius: 0;
-
-
-        /* ====================================
-           MOBILE FADE
-           ЗУРГИЙН ДООД ХЭСЭГ УУСНА
-        ==================================== */
-
-        -webkit-mask-image: linear-gradient(
-            to bottom,
-
-            black 0%,
-
-            black 75%,
-
-            rgba(0,0,0,0.85) 83%,
-
-            rgba(0,0,0,0.45) 93%,
-
-            transparent 100%
-        );
-
-        mask-image: linear-gradient(
-            to bottom,
-
-            black 0%,
-
-            black 75%,
-
-            rgba(0,0,0,0.85) 83%,
-
-            rgba(0,0,0,0.45) 93%,
-
-            transparent 100%
-        );
-
-    }
-
-
-    /* ========================================
-       MOBILE TEXT
-    ======================================== */
-
-    .about-grid > div {
-
-        order: 1;
-
-        width: 100%;
-
-        position: relative;
-
-        padding-top: 0;
-    }
-
-
-    /* ========================================
-       MOBILE CONTACT BUTTON
-       БАРУУН ТАЛД
-    ======================================== */
-
-    .about-grid > div > .btn {
-
-        display: flex;
-
-        width: fit-content;
-
-        margin-left: auto;
-
-        margin-right: 0;
-
-        margin-top: 25px;
-
-    }
-
-}
-
-
 
 .about h2 {
     text-align: left;
@@ -1264,4 +993,19 @@ dialog::backdrop {
 .js-loading #aboutImage,
 .js-loading [data-edit] {
     visibility: hidden;
+}
+
+/* ENKHRII PHOTO: Admin image placeholder is hidden until configured */
+img[data-media]:not([src]) { visibility: hidden; }
+/* About: picture left, text right on desktop */
+@media (min-width: 761px) {
+  .about-grid {display:grid;grid-template-columns:1.15fr 1fr;gap:45px;align-items:center;}
+  .about-grid > img {grid-column:1;grid-row:1;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px 0 0 20px;mask-image:linear-gradient(to right,#000 0%,#000 76%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 0%,#000 76%,transparent 100%);}
+  .about-grid > div {grid-column:2;grid-row:1;}
+}
+.about-grid > div > .btn {display:flex;width:fit-content;margin-left:auto;margin-right:0;}
+@media (max-width:760px) {
+  .about-grid {display:flex;flex-direction:column;gap:0;}
+  .about-grid > img {order:-1;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px 20px 0 0;mask-image:linear-gradient(to bottom,#000 0%,#000 76%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 76%,transparent 100%);}
+  .about-grid > div {order:1;width:100%;}
 }

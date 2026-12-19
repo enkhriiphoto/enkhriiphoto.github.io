@@ -117,10 +117,32 @@
     }
   }
 
+  async function loadMedia() {
+    try {
+      const response = await fetch('data/media.json', {cache: 'no-store'});
+      if (!response.ok) return;
+      const media = await response.json();
+      document.querySelectorAll('[data-media]').forEach(el => {
+        const value = media[el.dataset.media];
+        if (typeof value !== 'string' || !value.trim()) return;
+        // Only relative asset paths. Do not permit arbitrary scriptable URL schemes.
+        if (/^(?!\/)(?!.*\.\.\/)[a-zA-Z0-9_./-]+\.(?:png|jpg|jpeg|webp|gif)$/i.test(value)) {
+          if (el.tagName === 'IMG') el.src = value;
+          else el.style.backgroundImage = `url("${value}")`;
+        }
+      });
+    } catch (error) {
+      console.warn('Зургийн тохиргоо уншигдсангүй:', error);
+    }
+  }
+
   async function loadAllContent() {
     try {
       // Бүх хэсгийг зэрэг татаж, бүгд хариу өгсний дараа шинэчилнэ.
-      const parts = await Promise.all(SECTIONS.map(loadSection));
+      const [parts] = await Promise.all([
+        Promise.all(SECTIONS.map(loadSection)),
+        loadMedia()
+      ]);
       const merged = Object.assign({}, ...parts);
       const usedFonts = [];
 
