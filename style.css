@@ -129,23 +129,6 @@ h2 {
     margin: 0 0 30px;
 }
 
-.section-title::before,
-.section-title::after {
-    content: "";
-    display: inline-block;
-    width: 55px;
-    height: 42px;
-    background: var(--foot-color, #9a7b4f);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2060%2046'%3E%3Cg%20transform='translate%2819%2029%29%20rotate%28-16%29'%3E%3Cellipse%20cx='0'%20cy='4.5'%20rx='6'%20ry='7.5'/%3E%3Ccircle%20cx='-5.4'%20cy='-4.2'%20r='2.5'/%3E%3Ccircle%20cx='-2.5'%20cy='-7'%20r='2.1'/%3E%3Ccircle%20cx='1'%20cy='-8'%20r='2'/%3E%3Ccircle%20cx='4.1'%20cy='-6.9'%20r='1.8'/%3E%3Ccircle%20cx='6.5'%20cy='-4.2'%20r='1.6'/%3E%3C/g%3E%3Cg%20transform='translate%2842%2022%29%20rotate%2814%29%20scale%28.9%29'%3E%3Cellipse%20cx='0'%20cy='4.5'%20rx='6'%20ry='7.5'/%3E%3Ccircle%20cx='-5.4'%20cy='-4.2'%20r='2.5'/%3E%3Ccircle%20cx='-2.5'%20cy='-7'%20r='2.1'/%3E%3Ccircle%20cx='1'%20cy='-8'%20r='2'/%3E%3Ccircle%20cx='4.1'%20cy='-6.9'%20r='1.8'/%3E%3Ccircle%20cx='6.5'%20cy='-4.2'%20r='1.6'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2060%2046'%3E%3Cg%20transform='translate%2819%2029%29%20rotate%28-16%29'%3E%3Cellipse%20cx='0'%20cy='4.5'%20rx='6'%20ry='7.5'/%3E%3Ccircle%20cx='-5.4'%20cy='-4.2'%20r='2.5'/%3E%3Ccircle%20cx='-2.5'%20cy='-7'%20r='2.1'/%3E%3Ccircle%20cx='1'%20cy='-8'%20r='2'/%3E%3Ccircle%20cx='4.1'%20cy='-6.9'%20r='1.8'/%3E%3Ccircle%20cx='6.5'%20cy='-4.2'%20r='1.6'/%3E%3C/g%3E%3Cg%20transform='translate%2842%2022%29%20rotate%2814%29%20scale%28.9%29'%3E%3Cellipse%20cx='0'%20cy='4.5'%20rx='6'%20ry='7.5'/%3E%3Ccircle%20cx='-5.4'%20cy='-4.2'%20r='2.5'/%3E%3Ccircle%20cx='-2.5'%20cy='-7'%20r='2.1'/%3E%3Ccircle%20cx='1'%20cy='-8'%20r='2'/%3E%3Ccircle%20cx='4.1'%20cy='-6.9'%20r='1.8'/%3E%3Ccircle%20cx='6.5'%20cy='-4.2'%20r='1.6'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-    vertical-align: middle;
-    margin: 0 14px 8px;
-}
-
-.section-title::after {
-    transform: scaleX(-1);
-}
-
 .eyebrow {
     font-size: .77rem;
     letter-spacing: .25em;
@@ -932,12 +915,6 @@ dialog::backdrop {
     /* SECTIONS */
     .section {
         padding: 55px 0;
-    }
-
-    .section-title::before,
-    .section-title::after {
-        width: 20px;
-        margin: 0 7px 7px;
     }
 
     /* GRIDS */
