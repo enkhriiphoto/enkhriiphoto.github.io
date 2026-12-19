@@ -8,10 +8,10 @@
   },
   "contact_title": {
     "text": "Холбоо барих",
-    "font": "default",
+    "font": "Lora",
     "size": null,
     "weight": "default",
-    "color": ""
+    "color": "#502300"
   },
   "contact_text": {
     "text": "",
