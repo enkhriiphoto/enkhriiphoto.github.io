@@ -256,6 +256,12 @@ fetch('data/site.json', { cache: 'no-store' })
     if (heroPhoto && data && data.hero_image) {
       heroPhoto.style.backgroundImage = 'url("' + encodeURI(data.hero_image) + '")';
     }
+
+    const aboutImage = document.getElementById('aboutImage');
+
+    if (aboutImage && data && data.about_image) {
+      aboutImage.src = encodeURI(data.about_image);
+    }
   })
   .catch(() => {
     // Файл олдохгүй бол CSS дэх анхны зураг хэвээр харагдана
