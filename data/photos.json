@@ -1,14 +1,14 @@
 {
   "photos": [
     {
-      "src": "/images/couple.png",
-      "type": "maternity",
-      "title": "Maternity Couple"
-    },
-    {
       "src": "/images/newborn.png",
       "type": "newborn",
       "title": "Newborn Portrait"
+    },
+    {
+      "src": "/images/couple.png",
+      "type": "maternity",
+      "title": "Maternity Couple"
     },
     {
       "src": "/images/maternity.png",
