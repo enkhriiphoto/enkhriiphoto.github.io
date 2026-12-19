@@ -479,40 +479,53 @@ h2 {
 
 /* ============================================
    ENKHRII PHOTO
-   ABOUT SECTION - LANDSCAPE IMAGE
+   ABOUT SECTION
+   DESKTOP: IMAGE LEFT / FADE RIGHT
+   MOBILE: IMAGE TOP / FADE BOTTOM
 ============================================ */
+
+/* ABOUT ҮНДСЭН ХЭСЭГ */
 
 .about {
     background: #f8f4f1;
     overflow: hidden;
 }
 
-/* Текст болон зургийн байрлал */
+/* ============================================
+   DESKTOP LAYOUT
+============================================ */
+
 .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 30px;
+
+    grid-template-columns: 1.15fr 1fr;
+
+    gap: 45px;
+
     align-items: center;
 }
 
-/* LANDSCAPE ЗУРАГ */
-.about-grid img {
+/* Зургийг зүүн талд байрлуулах */
+
+.about-grid > img {
+    order: -1;
 
     width: 100%;
+
     height: auto;
 
-    /* Landscape 16:9 */
     aspect-ratio: 16 / 9;
 
     object-fit: cover;
-    object-position: center 45%;
 
-    /* Дөрвөлжин хүрээг арилгах */
+    object-position: center;
+
     border-radius: 0;
 
-    /* Зүүн талаас өргөн уусалт */
+    /* Баруун талаас уусалт */
+
     -webkit-mask-image: linear-gradient(
-        to right,
+        to left,
         transparent 0%,
         rgba(0,0,0,0.05) 12%,
         rgba(0,0,0,0.25) 28%,
@@ -522,7 +535,7 @@ h2 {
     );
 
     mask-image: linear-gradient(
-        to right,
+        to left,
         transparent 0%,
         rgba(0,0,0,0.05) 12%,
         rgba(0,0,0,0.25) 28%,
@@ -532,30 +545,79 @@ h2 {
     );
 }
 
-/* Гар утасны хувилбар */
+/* Текстийг баруун талд байрлуулах */
+
+.about-grid > div {
+    order: 1;
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ============================================
+   MOBILE RESPONSIVE
+============================================ */
+
 @media (max-width: 760px) {
 
     .about-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 0;
     }
 
-    .about-grid img {
+    /* Зураг дээд талд */
+
+    .about-grid > img {
+        order: -1;
+
+        display: block;
+
+        width: 100%;
+
+        height: auto;
+
         aspect-ratio: 16 / 9;
+
+        object-fit: cover;
+
+        object-position: center;
+
+        border-radius: 0;
+
+        /* Доороос дээш уусалт */
 
         -webkit-mask-image: linear-gradient(
             to top,
             transparent 0%,
-            rgba(0,0,0,0.5) 25%,
-            black 60%
+            rgba(0,0,0,0.05) 10%,
+            rgba(0,0,0,0.25) 22%,
+            rgba(0,0,0,0.55) 35%,
+            rgba(0,0,0,0.85) 48%,
+            black 65%
         );
 
         mask-image: linear-gradient(
             to top,
             transparent 0%,
-            rgba(0,0,0,0.5) 25%,
-            black 60%
+            rgba(0,0,0,0.05) 10%,
+            rgba(0,0,0,0.25) 22%,
+            rgba(0,0,0,0.55) 35%,
+            rgba(0,0,0,0.85) 48%,
+            black 65%
         );
+    }
+
+    /* Текст зургийн доор */
+
+    .about-grid > div {
+        order: 1;
+
+        width: 100%;
+
+        padding-top: 0;
     }
 }
 
