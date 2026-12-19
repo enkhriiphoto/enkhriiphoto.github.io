@@ -1970,3 +1970,28 @@ collections:
                   - { label: "Тод", value: "600" }
                   - { label: "Маш тод", value: "700" }
               - { label: "Өнгө — хоосон бол анхных", name: color, widget: color, required: false }
+
+  - name: booking
+    label: "Цаг захиалга"
+    files:
+      - name: booking
+        label: "Үйлчилгээ, үнэ, нэмэлт үйлчилгээ"
+        file: "data/booking.json"
+        fields:
+          - label: "Үйлчилгээнүүд (зураг, үнэтэй)"
+            name: services
+            widget: list
+            summary: "{{fields.title}} — {{fields.price}}"
+            fields:
+              - { label: "Нэр", name: title, widget: string }
+              - { label: "Богино тайлбар", name: description, widget: string, required: false }
+              - { label: "Үнэ (жишээ: ₮350,000-аас*)", name: price, widget: string, required: false }
+              - { label: "Зураг", name: image, widget: image, required: false }
+          - label: "Нэмэлт үйлчилгээнүүд (сонголттой, нэмж болно)"
+            name: addons
+            widget: list
+            required: false
+            summary: "{{fields.title}} — {{fields.price}}"
+            fields:
+              - { label: "Нэр", name: title, widget: string }
+              - { label: "Үнэ (жишээ: +₮50,000)", name: price, widget: string, required: false }
