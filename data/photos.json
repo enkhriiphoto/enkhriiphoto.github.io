@@ -39,6 +39,11 @@
       "src": "/images/wallpaper.jpg",
       "type": "newborn",
       "title": "Newborn"
+    },
+    {
+      "src": "/images/lockscreen2.jpg",
+      "type": "maternity",
+      "title": "Maternity"
     }
   ]
 }
