@@ -39,11 +39,7 @@ collections:
         file: "data/site.json"
         fields:
           - { label: "Нүүр хуудасны гол зураг", name: hero_image, widget: image }
-      - name: about
-        label: "Бидний тухай хэсгийн зураг"
-        file: "data/about.json"
-        fields:
-          - { label: "Бидний тухай хэсгийн зураг", name: about_image, widget: image }
+
       - name: services
         label: "Бидний үйлчилгээний зургууд"
         file: "data/services.json"
@@ -51,6 +47,11 @@ collections:
           - { label: "Maternity зураг", name: maternity, widget: image }
           - { label: "Newborn зураг", name: newborn, widget: image }
           - { label: "Family зураг", name: family, widget: image }
+      - name: about
+        label: "Бидний тухай хэсгийн зураг"
+        file: "data/about.json"
+        fields:
+          - { label: "Бидний тухай хэсгийн зураг", name: about_image, widget: image }   
 
   - name: texts
     label: "Текст ба фонт"
