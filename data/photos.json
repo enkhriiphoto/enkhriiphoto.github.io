@@ -54,6 +54,11 @@
       "src": "/images/family-2200x3105.jpg",
       "type": "maternity",
       "title": "Maternity"
+    },
+    {
+      "src": "/images/family0-1156x1730.jpg",
+      "type": "family",
+      "title": "Family"
     }
   ]
 }
