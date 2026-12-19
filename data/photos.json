@@ -17,28 +17,28 @@
     },
     {
       "src": "/images/family.png",
-      "type": "family",
-      "title": "Family Portrait"
+      "type": "maternity",
+      "title": "Maternity"
     },
     {
-      "src": "/images/newborn.png",
+      "src": "/images/wallpaper lockscreen.jpg",
       "type": "newborn",
-      "title": "Soft Newborn"
+      "title": "Newborn"
     },
     {
       "src": "/images/hero.png",
       "type": "maternity",
-      "title": "Maternity Studio"
+      "title": "Maternity"
     },
     {
-      "src": "/images/family.png",
-      "type": "family",
-      "title": "New Family"
-    },
-    {
-      "src": "/images/couple.png",
+      "src": "/images/img4.jpg",
       "type": "maternity",
-      "title": "Expecting Parents"
+      "title": "Maternity"
+    },
+    {
+      "src": "/images/wallpaper.jpg",
+      "type": "newborn",
+      "title": "Newborn"
     }
   ]
 }
