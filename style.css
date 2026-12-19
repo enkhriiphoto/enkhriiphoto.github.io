@@ -530,8 +530,8 @@ h2 {
     object-position: center;
 
     /* Зүүн хоёр буланг дугуй болгох */
-    border-top-left-radius: 10px;
-    border-bottom-left-radius: 10px;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
 
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
@@ -663,8 +663,8 @@ h2 {
 
 
         /* Дээд хоёр булан дугуй */
-        border-top-left-radius: 20px;
-        border-top-right-radius: 20px;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
 
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
