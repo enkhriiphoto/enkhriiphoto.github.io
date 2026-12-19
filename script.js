@@ -5,7 +5,7 @@
    ENKHRII PHOTO - WEB3FORMS
    ========================================= */
 
-const WEB3FORMS_ACCESS_KEY = 'cb67a71c-35db-4f8c-bbd8-6db3b35b06bf';
+const WEB3FORMS_ACCESS_KEY = '357d7113-b8f9-4006-bfd2-6015110707ff';
 const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
 const WEBSITE_URL = 'https://enkhriiphoto.github.io/';
 
@@ -76,19 +76,70 @@ if (year) year.textContent = '2026';
 // ГАЛЕРЕЙ
 // =========================================
 
-const photos = [
-  { src: 'images/family2.jpg', type: 'family', title: 'Family' },
-  { src: 'images/newborn.png', type: 'newborn', title: 'Newborn' },
+let photos = [
+  { src: 'images/couple.png', type: 'maternity', title: 'Maternity Couple' },
+  { src: 'images/newborn.png', type: 'newborn', title: 'Newborn Portrait' },
   { src: 'images/maternity.png', type: 'maternity', title: 'Maternity Fine Art' },
   { src: 'images/family.png', type: 'family', title: 'Family Portrait' },
   { src: 'images/hero.png', type: 'maternity', title: 'Maternity Studio' },
-  { src: 'images/newborn.png', type: 'newborn', title: 'newborn' },
-  { src: 'images/couple.png', type: 'maternity', title: 'Maternity Couple' },
+  { src: 'images/newborn.png', type: 'newborn', title: 'Soft Newborn' },
+  { src: 'images/family.png', type: 'family', title: 'New Family' },
   { src: 'images/couple.png', type: 'maternity', title: 'Expecting Parents' }
 ];
 
 let filter = 'all';
 let page = 0;
+
+// Томруулсан зургийн цонх
+let lightboxList = [];
+let lightboxIndex = 0;
+
+function showLightboxPhoto() {
+  const big = document.getElementById('largeImage');
+  const title = document.getElementById('lightboxTitle');
+  const count = document.getElementById('lightboxCount');
+  const p = lightboxList[lightboxIndex];
+
+  if (!p || !big || !title) return;
+
+  big.src = p.src;
+  big.alt = p.title;
+  title.textContent = p.title;
+
+  if (count) {
+    count.textContent = (lightboxIndex + 1) + ' / ' + lightboxList.length;
+  }
+}
+
+function openLightbox(list, index) {
+  const lightbox = document.getElementById('lightbox');
+  if (!lightbox) return;
+
+  lightboxList = list;
+  lightboxIndex = index;
+  showLightboxPhoto();
+
+  if (!lightbox.open) lightbox.showModal();
+}
+
+function stepLightbox(direction) {
+  if (!lightboxList.length) return;
+
+  lightboxIndex =
+    (lightboxIndex + direction + lightboxList.length) % lightboxList.length;
+
+  showLightboxPhoto();
+}
+
+document.getElementById('lightboxPrev')?.addEventListener('click', () => stepLightbox(-1));
+document.getElementById('lightboxNext')?.addEventListener('click', () => stepLightbox(1));
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox')?.open) return;
+
+  if (e.key === 'ArrowLeft') stepLightbox(-1);
+  if (e.key === 'ArrowRight') stepLightbox(1);
+});
 
 const gallery = document.getElementById('gallery');
 const dots = document.getElementById('dots');
@@ -119,18 +170,9 @@ function renderGallery() {
 
     b.append(img, label);
 
-    b.addEventListener('click', () => {
-      const big = document.getElementById('largeImage');
-      const title = document.getElementById('lightboxTitle');
-      const lightbox = document.getElementById('lightbox');
+    const indexInList = list.indexOf(p);
 
-      if (big && title && lightbox) {
-        big.src = p.src;
-        big.alt = p.title;
-        title.textContent = p.title;
-        lightbox.showModal();
-      }
-    });
+    b.addEventListener('click', () => openLightbox(list, indexInList));
 
     gallery.appendChild(b);
   });
@@ -204,6 +246,19 @@ if (gallery && dots) {
 
   renderGallery();
 }
+
+// Зургуудыг data/photos.json (админ хуудаснаас засагддаг) файлаас ачаалах
+fetch('data/photos.json', { cache: 'no-store' })
+  .then(r => (r.ok ? r.json() : Promise.reject()))
+  .then(data => {
+    if (data && Array.isArray(data.photos) && data.photos.length) {
+      photos = data.photos;
+      renderGallery();
+    }
+  })
+  .catch(() => {
+    // Файл олдохгүй бол дээрх анхны жагсаалт хэвээр харагдана
+  });
 
 let lastMobile = window.innerWidth <= 760;
 
