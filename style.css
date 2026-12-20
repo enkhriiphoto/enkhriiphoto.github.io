@@ -261,14 +261,31 @@ h2 {
     margin: 26px 0;
 }
 
-    .hero-photo {
-        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-        mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-    }
+.hero-photo {
+    position: relative;
+    min-height: 600px;
+    background-image: none;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
 
-    .hero-photo::before {
-        display: none;
-    }
+.hero-photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        var(--hero-bg) 0%,
+        rgba(243, 235, 230, .98) 8%,
+        rgba(243, 235, 230, .9) 16%,
+        rgba(243, 235, 230, .7) 25%,
+        rgba(243, 235, 230, .4) 35%,
+        rgba(243, 235, 230, .15) 45%,
+        transparent 60%
+    );
+    pointer-events: none;
+}
 
 /* HERO FEATURES */
 .features {
@@ -878,25 +895,22 @@ dialog::backdrop {
     }
 
     .hero-photo {
-        height: 104vw;
+        height: 125vw;
         min-height: 360px;
-        max-height: 5600px;
-        background-position: center 50%;
+        max-height: 640px;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center 20%;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
     }
 
     .hero-photo::before {
-        background: linear-gradient(
-            to top,
-            var(--hero-bg) 0%,
-            rgba(243, 235, 230, .92) 12%,
-            rgba(243, 235, 230, .6) 28%,
-            rgba(243, 235, 230, .2) 42%,
-            transparent 58%
-        );
+        display: none;
     }
 
     .hero-copy {
-        margin-top: -46px;
+        margin-top: -10px;
         padding: 0 24px 44px;
     }
 
