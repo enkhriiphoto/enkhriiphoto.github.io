@@ -787,7 +787,7 @@ dialog::backdrop {
     position: absolute;
     top: 14px;
     left: 16px;
-    height: 58px;
+    height: 30px;
     width: auto;
     opacity: .95;
     pointer-events: none;
@@ -884,7 +884,7 @@ dialog::backdrop {
 
 @media (max-width: 760px) {
     .lightbox-logo {
-        height: 48px;
+        height: 24px;
         top: 12px;
         left: 12px;
     }
@@ -1143,8 +1143,8 @@ dialog::backdrop {
 img[data-media]:not([src]) { visibility: hidden; }
 /* About: picture left, text right on desktop */
 @media (min-width: 761px) {
-  .about-grid {display:grid;grid-template-columns:1.15fr 1fr;gap:45px;align-items:center;}
-  .about-grid > img {grid-column:1;grid-row:1;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px 0 0 20px;mask-image:linear-gradient(to right,#000 0%,#000 76%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 0%,#000 76%,transparent 100%);}
+  .about-grid {display:grid;grid-template-columns:1.15fr 1fr;gap:45px;align-items:stretch;}
+  .about-grid > img {grid-column:1;grid-row:1;width:100%;height:100%;min-height:320px;aspect-ratio:auto;contain:size;object-fit:cover;border-radius:20px 0 0 20px;mask-image:linear-gradient(to right,#000 0%,#000 76%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 0%,#000 76%,transparent 100%);}
   .about-grid > div {grid-column:2;grid-row:1;}
 }
 .about-grid > div > .btn {display:flex;width:fit-content;margin-left:auto;margin-right:0;}
