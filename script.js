@@ -112,6 +112,11 @@ function showLightboxPhoto() {
   if (count) {
     count.textContent = (lightboxIndex + 1) + ' / ' + lightboxList.length;
   }
+
+  // Нэг л зураг байвал сумыг нууна
+  const single = lightboxList.length < 2;
+  document.getElementById('lightboxPrev')?.toggleAttribute('hidden', single);
+  document.getElementById('lightboxNext')?.toggleAttribute('hidden', single);
 }
 
 function openLightbox(list, index) {
@@ -143,6 +148,30 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') stepLightbox(-1);
   if (e.key === 'ArrowRight') stepLightbox(1);
 });
+
+// Цонхны гадна дарахад хаах, утсан дээр хуруугаа шудрахад зураг солих
+const lightboxEl = document.getElementById('lightbox');
+
+if (lightboxEl) {
+  lightboxEl.addEventListener('click', e => {
+    if (e.target === lightboxEl) lightboxEl.close();
+  });
+
+  let touchStartX = null;
+
+  lightboxEl.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+
+  lightboxEl.addEventListener('touchend', e => {
+    if (touchStartX === null) return;
+
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+
+    if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
+  }, { passive: true });
+}
 
 const gallery = document.getElementById('gallery');
 const dots = document.getElementById('dots');

@@ -236,14 +236,11 @@ h2 {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 160px;
+    height: 120px;
     background: linear-gradient(
         to bottom,
-        rgba(248, 244, 241, 0) 0%,
-        rgba(248, 244, 241, .35) 30%,
-        rgba(248, 244, 241, .75) 60%,
-        rgba(248, 244, 241, .95) 85%,
-        var(--cream) 100%
+        rgba(248, 244, 241, 0),
+        var(--cream)
     );
     pointer-events: none;
     z-index: 3;
@@ -750,68 +747,160 @@ dialog::backdrop {
    ===================================================== */
 
 .lightbox {
-    width: min(1200px, calc(100% - 25px));
-    max-height: 96vh;
+    width: fit-content;
+    max-width: calc(100vw - 24px);
+    max-height: none;
     overflow: hidden;
-    background: #181412;
-    color: white;
+    background: #14100e;
+    color: #fff;
+    border: 1px solid #b89a5e;
+    border-radius: 16px;
+    box-shadow:
+        0 0 0 5px rgba(184, 154, 94, .12),
+        0 24px 90px rgba(0, 0, 0, .6);
 }
 
 .lightbox[open] {
-    display: flex;
-    flex-direction: column;
+    display: block;
 }
 
-.lightbox img {
+.lightbox::backdrop {
+    background: rgba(20, 12, 10, .85);
+    backdrop-filter: blur(6px);
+}
+
+.lightbox-stage {
+    position: relative;
+    line-height: 0;
+}
+
+.lightbox #largeImage {
     display: block;
-    width: 100%;
-    height: calc(96vh - 125px);
-    min-height: 0;
+    width: auto;
+    height: auto;
+    max-width: min(1100px, calc(100vw - 26px));
+    max-height: calc(100vh - 36px);
     object-fit: contain;
 }
 
-.lightbox .dialog-header {
-    padding: 10px 15px;
+.lightbox-logo {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    height: 30px;
+    width: auto;
+    opacity: .95;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .65));
+}
+
+.lightbox-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.lightbox-top > * {
+    pointer-events: auto;
+}
+
+#lightboxCount {
+    font-size: .85rem;
+    letter-spacing: .06em;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .7);
 }
 
 .lightbox .close {
-    color: white;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: #fff;
+    background: rgba(20, 16, 14, .45);
+    border: 1px solid #d5b87a;
+    border-radius: 50%;
+    cursor: pointer;
 }
 
-.lightbox-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 15px 15px;
-    font-size: .88rem;
-    color: #d9ccc4;
-}
-
-.lightbox-btn {
-    background: transparent;
-    border: 1px solid #ffffff55;
-    border-radius: 999px;
-    padding: 8px 18px;
-    color: white;
-    font-size: .88rem;
+.lb-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0 0 3px;
+    font-size: 1.7rem;
+    line-height: 1;
+    color: #fff;
+    background: rgba(20, 16, 14, .5);
+    border: 1px solid #d5b87a;
+    border-radius: 50%;
     cursor: pointer;
     transition: background .2s;
 }
 
-.lightbox-btn:hover {
-    background: #ffffff22;
+.lb-arrow:hover,
+.lightbox .close:hover {
+    background: rgba(184, 154, 94, .45);
 }
 
-.lightbox-btn:disabled {
-    opacity: .35;
-    cursor: default;
+.lb-prev {
+    left: 14px;
+}
+
+.lb-next {
+    right: 14px;
+}
+
+.lb-arrow[hidden] {
+    display: none;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 @media (max-width: 760px) {
-    .lightbox-btn {
-        padding: 8px 12px;
-        font-size: .8rem;
+    .lightbox-logo {
+        height: 24px;
+        top: 12px;
+        left: 12px;
+    }
+
+    .lb-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 1.4rem;
+    }
+
+    .lb-prev {
+        left: 8px;
+    }
+
+    .lb-next {
+        right: 8px;
     }
 }
 

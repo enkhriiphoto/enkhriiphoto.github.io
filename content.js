@@ -152,6 +152,7 @@
       }
 
       const img = document.getElementById('siteLogo');
+      const lightboxLogo = document.getElementById('lightboxLogo');
       const value = data && typeof data.logo === 'string' ? data.logo.trim() : '';
       const path = value.replace(/^\/+/, '');
 
@@ -162,6 +163,7 @@
 
       if (img.getAttribute('src') !== src) {
         img.src = src;
+        if (lightboxLogo) lightboxLogo.src = src;
         // Зураг бэлэн болтол хүлээнэ (хуучин лого түр харагдахаас сэргийлнэ)
         await Promise.race([
           img.decode().catch(() => {}),

@@ -324,21 +324,16 @@ window.enkhriiReady = function () {
 </dialog>
 <!-- IMAGE LIGHTBOX -->
 <dialog aria-label="Зураг томруулах" class="lightbox" id="lightbox">
-<div class="dialog-header">
-<span id="lightboxTitle"></span>
-<button aria-label="Хаах" class="close" id="closeLightbox" type="button">
-            ×
-        </button>
-</div>
+<div class="lightbox-stage">
 <img alt="" id="largeImage"/>
-<div class="lightbox-nav">
-<button class="lightbox-btn" id="lightboxPrev" type="button">
-            ← Өмнөх зураг
-        </button>
+<img alt="" class="lightbox-logo" id="lightboxLogo" src="images/logo.png"/>
+<span class="sr-only" id="lightboxTitle"></span>
+<div class="lightbox-top">
 <span id="lightboxCount"></span>
-<button class="lightbox-btn" id="lightboxNext" type="button">
-            Дараагийн зураг →
-        </button>
+<button aria-label="Хаах" class="close" id="closeLightbox" type="button">×</button>
+</div>
+<button aria-label="Өмнөх зураг" class="lb-arrow lb-prev" id="lightboxPrev" type="button">‹</button>
+<button aria-label="Дараагийн зураг" class="lb-arrow lb-next" id="lightboxNext" type="button">›</button>
 </div>
 </dialog>
 <!-- JAVASCRIPT -->
