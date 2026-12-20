@@ -146,6 +146,7 @@ h2 {
     z-index: 50;
     background: rgba(255, 253, 251, .96);
     border-bottom: 1px solid #eee6e2;
+    box-shadow: 0 6px 22px rgba(70, 45, 35, .13);
     backdrop-filter: blur(14px);
 }
 
@@ -901,6 +902,9 @@ dialog::backdrop {
         background-size: cover;
         background-repeat: no-repeat;
         background-position: center 20%;
+        /* Зургийг томруулж, дээд талын хоосон зайг багасгана (1 = анхных) */
+        transform: scale(1.12);
+        transform-origin: 50% 100%;
         -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
         mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
     }
