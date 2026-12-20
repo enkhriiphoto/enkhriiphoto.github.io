@@ -895,10 +895,10 @@ dialog::backdrop {
     }
 
     .hero-photo {
-        height: 125vw;
+        height: 104vw;
         min-height: 360px;
-        max-height: 680px;
-        background-position: center 30%;
+        max-height: 5600px;
+        background-position: center 50%;
     }
 
     .hero-photo::before {
