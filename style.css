@@ -261,31 +261,14 @@ h2 {
     margin: 26px 0;
 }
 
-.hero-photo {
-    position: relative;
-    min-height: 600px;
-    background-image: none;
-    background-position: center center;
-    background-size: cover;
-    background-repeat: no-repeat;
-}
+    .hero-photo {
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+    }
 
-.hero-photo::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to right,
-        var(--hero-bg) 0%,
-        rgba(243, 235, 230, .98) 8%,
-        rgba(243, 235, 230, .9) 16%,
-        rgba(243, 235, 230, .7) 25%,
-        rgba(243, 235, 230, .4) 35%,
-        rgba(243, 235, 230, .15) 45%,
-        transparent 60%
-    );
-    pointer-events: none;
-}
+    .hero-photo::before {
+        display: none;
+    }
 
 /* HERO FEATURES */
 .features {
