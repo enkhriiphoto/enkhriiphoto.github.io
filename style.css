@@ -787,7 +787,7 @@ dialog::backdrop {
     position: absolute;
     top: 14px;
     left: 16px;
-    height: 30px;
+    height: 48px;
     width: auto;
     opacity: .95;
     pointer-events: none;
@@ -884,7 +884,7 @@ dialog::backdrop {
 
 @media (max-width: 760px) {
     .lightbox-logo {
-        height: 24px;
+        height: 38px;
         top: 12px;
         left: 12px;
     }
